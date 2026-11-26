@@ -2,6 +2,15 @@
 
 給碩士論文、學術簡報和個人會議用的 Agent Skill。從每張圖要回答的問題出發，決定該畫什麼、細節留多少，以及交付前怎麼驗收。
 
+## 安裝
+
+把這個 repo clone 到工具會讀取 Skill 的資料夾，例如：
+
+```bash
+git clone https://github.com/KageRyo/academic-figures-tw.git ~/.claude/skills/academic-figures-tw   # Claude Code
+git clone https://github.com/KageRyo/academic-figures-tw.git ~/.agents/skills/academic-figures-tw   # Codex
+```
+
 ## 怎麼用
 
 讓支援 Agent Skills 的工具讀取 [SKILL.md](SKILL.md)，或在已能載入本 Skill 的工具中指定 `$academic-figures-tw`。提供要說明的內容、能核對的來源，以及圖會放在哪裡。規劃一組圖時，先提出一張總架構圖，再把需要單獨解釋的部分拆成細部圖。
@@ -26,4 +35,4 @@ An Agent Skill for planning and reviewing figures for master's theses, research 
 
 ## 授權
 
-採 [MIT 授權](LICENSE)，著作權人與年份待填。
+採 [MIT 授權](LICENSE)。
