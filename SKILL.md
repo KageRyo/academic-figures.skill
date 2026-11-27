@@ -1,8 +1,8 @@
 ---
 name: academic-figures-tw
 description: >-
-  規劃與驗收碩士論文、學術簡報和個人會議的圖表。適用於決定要畫哪些圖、總架構圖與細部圖怎麼對應、流程圖慣例、數據圖取捨、論文圖風格與圖表驗收。
-  Use for academic figure planning, thesis figures, research presentations, meeting figures, architecture diagrams, flowcharts, scientific plots, and figure review.
+  規劃與驗收論文、學術簡報及研究會議的圖表。用於決定要畫哪些圖、總圖與細部圖怎麼對應、核對圖表來源，或檢查圖表放進版面後是否清楚。
+  Use to plan or review research figures, trace figure content to sources, link detail figures to an overview, or check exports in the final layout.
 ---
 
 # 學術圖表規劃與驗收

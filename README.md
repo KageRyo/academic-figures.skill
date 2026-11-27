@@ -4,16 +4,21 @@
 
 ## 安裝
 
-把這個 repo clone 到工具會讀取 Skill 的資料夾，例如：
+如果兩套工具都在用，把 repo 裝到 Codex 的 skills 目錄，再讓 Claude Code 讀同一份。
 
 ```bash
-git clone https://github.com/KageRyo/academic-figures-tw.git ~/.claude/skills/academic-figures-tw   # Claude Code
-git clone https://github.com/KageRyo/academic-figures-tw.git ~/.agents/skills/academic-figures-tw   # Codex
+mkdir -p ~/.agents/skills ~/.claude/skills
+git clone https://github.com/KageRyo/academic-figures-tw.git ~/.agents/skills/academic-figures-tw
+if [ ! -e ~/.claude/skills/academic-figures-tw ] && [ ! -L ~/.claude/skills/academic-figures-tw ]; then
+  ln -s ~/.agents/skills/academic-figures-tw ~/.claude/skills/academic-figures-tw
+fi
 ```
+
+已有 checkout 時，讓兩邊的 skills 目錄連到現有 checkout 即可。只用 Claude Code 時，也可以直接 clone 到 `~/.claude/skills/academic-figures-tw`。已有同名安裝時，先確認它指到哪裡。
 
 ## 怎麼用
 
-讓支援 Agent Skills 的工具讀取 [SKILL.md](SKILL.md)，或在已能載入本 Skill 的工具中指定 `$academic-figures-tw`。提供要說明的內容、能核對的來源，以及圖會放在哪裡。規劃一組圖時，先提出一張總架構圖，再把需要單獨解釋的部分拆成細部圖。
+Codex 用 `$academic-figures-tw`，Claude Code 用 `/academic-figures-tw`。也可以請支援 Agent Skills 的工具直接讀取 [SKILL.md](SKILL.md)。提供要說明的內容、能核對的來源，以及圖會放在哪裡。規劃一組圖時，先提出一張總架構圖，再把需要單獨解釋的部分拆成細部圖。
 
 畫圖時依用途搭配已安裝的 Skill 或工具。架構圖和流程圖用 `drawio-research-skill`、`academic-diagram` 或 PowerPoint 原生圖形。數據圖用 `scientific-visualization` 或 `plot-from-data`。
 
