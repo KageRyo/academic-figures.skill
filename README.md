@@ -8,7 +8,7 @@ English | [正體中文](README.zh-TW.md)
 
 An Agent Skill that helps AI agents plan and review figures for theses, papers, academic slides and research meetings. It works with any agent that loads `SKILL.md` files, such as Claude Code, Codex, Google Antigravity CLI (`agy`), Cursor, GitHub Copilot and OpenCode.
 
-The skill does not draw. It decides what each figure should show before drawing starts, and checks the exported figure before you hand it in. Use your usual diagram or plotting tool in between.
+Use the skill to plan what each figure should show and check the export before you hand it in. Draw with your usual diagram or plotting tool.
 
 ## What it does
 
@@ -31,7 +31,7 @@ The [field survey example](examples/field-survey/) runs the skill on a small mad
 | --- | --- |
 | ![Draft bar chart with a truncated axis and a mistyped value](examples/field-survey/figures/draft-fig3.png) | ![Revised bar chart on a 0 to 100 percent scale with counts](examples/field-survey/figures/fig3-completeness.png) |
 
-The [review](examples/field-survey/review.md) caught a mistyped value (86.3% instead of 83.6%), an axis that started at 0.8, a 90% target line with no source, red and green fills, missing units and counts, and 5 pt text. The [plan](examples/field-survey/plan.md) also flagged a conflict between the method text and the code instead of picking a side.
+The [review](examples/field-survey/review.md) caught a mistyped value (86.3% instead of 83.6%), an axis that started at 0.8, a 90% target line with no source, red and green fills, missing units and counts, and 5 pt text. The [plan](examples/field-survey/plan.md) also flagged a conflict between the method text and the code.
 
 ## Install
 
@@ -130,14 +130,12 @@ Use `$academic-figures` in Codex and `/academic-figures` in Claude Code, Cursor 
 
 ## Works well with
 
-The skill plans and reviews. These independent projects do the drawing. They are optional, and each has its own license and install steps.
+Draw with tools such as Draw.io, PowerPoint, TikZ, Matplotlib or ggplot2. The skills below can help with drawing. See each project for its license and installation instructions.
 
 - [drawio-research-skill](https://github.com/HaoyangPing0324/drawio-research-skill): editable Draw.io research diagrams with export-based review.
 - [academic-diagram-skill](https://github.com/plbbl/academic-diagram-skill): architecture and method diagrams styled after published papers.
 - [scientific-visualization](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/scientific-visualization): Matplotlib, Seaborn and Plotly figures for publication.
 - [paper-plot-skills](https://github.com/Trae1ounG/paper-plot-skills): Matplotlib charts in preset paper styles.
-
-Plain tools work too: Draw.io, PowerPoint, TikZ, Matplotlib, ggplot2.
 
 ## Files
 
@@ -149,8 +147,8 @@ Plain tools work too: Draw.io, PowerPoint, TikZ, Matplotlib, ggplot2.
 | [references/overview-and-detail.md](references/overview-and-detail.md) | Splitting an overview into detail figures and recording sources. |
 | [references/review-checklist.md](references/review-checklist.md) | The checklist for each figure before delivery. |
 | [references/powerpoint-native-flowchart.md](references/powerpoint-native-flowchart.md) | A `python-pptx` example with editable shapes and glued arrows. |
-| [agents/openai.yaml](agents/openai.yaml) | Display name and default prompt for Codex. Other agents ignore it. |
-| [examples/](examples/) | Prompt examples and a worked example. Agents do not need these files. |
+| [agents/openai.yaml](agents/openai.yaml) | Display name and default prompt for Codex. |
+| [examples/](examples/) | Prompt examples and a worked example. |
 
 ## License
 
