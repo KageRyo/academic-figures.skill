@@ -15,7 +15,7 @@ Use the skill to plan what each figure should show and check the export before y
 | Step | What the agent does |
 | --- | --- |
 | Plan | Writes the one question each figure answers, checks where the figure goes and how large it will appear, and proposes an overview figure before any detail figures. |
-| Trace | Finds a source for every box, arrow, number and formula. Marks gaps and conflicts instead of filling them in. |
+| Trace | Finds a source for every box, arrow, number and formula. Flags missing or conflicting sources for review. |
 | Build | Keeps the editable source (`.drawio`, native PowerPoint shapes, TikZ, a plotting script). Exports the paper and slide versions separately with the same colors and terms. |
 | Review | Looks at each export at its final size and checks text, arrows, legends, units, contrast and numbers. Lists the checks it could not finish. |
 
@@ -35,16 +35,15 @@ The [review](examples/field-survey/review.md) caught a mistyped value (86.3% ins
 
 ## Install
 
-Keep the whole folder: `SKILL.md` links to the files in `references/`. Name the installed folder `academic-figures`. Cursor and the Agent Skills standard require the folder name to match the `name` in `SKILL.md`, so do not keep the repository name `academic-figures.skill`.
+Install the whole folder as `academic-figures`, including `SKILL.md` and `references/`. The folder name must match the `name` in `SKILL.md`.
 
 ### Ask your agent to install it
 
-Open the project where you want to use the skill and paste the prompt below into your agent.
+Open your project and paste the prompt below into a coding agent with access to your project files.
 
 ```text
 Install academic-figures from https://github.com/KageRyo/academic-figures.skill for my current project.
-Read the README installation instructions and use this agent's project-level skill directory.
-In Antigravity CLI (agy), use .agents/skills/academic-figures from the project root.
+Read the repository's installation instructions and use your client's documented project-level install method.
 Install the full skill folder as academic-figures, including SKILL.md and references/.
 Keep any existing installation and tell me if the destination is already in use.
 Verify the installed files and, if available, check the agent's skill list.
