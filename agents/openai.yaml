@@ -1,0 +1,4 @@
+interface:
+  display_name: "Academic Figures"
+  short_description: "Plan and review research figures"
+  default_prompt: "Use $academic-figures to plan an overview figure and the detail figures it needs, with the question each figure answers and a source for each element."

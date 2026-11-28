@@ -1,38 +1,44 @@
 ---
-name: academic-figures-tw
-description: >-
-  規劃與驗收論文、學術簡報及研究會議的圖表。用於決定要畫哪些圖、總圖與細部圖怎麼對應、核對圖表來源，或檢查圖表放進版面後是否清楚。
-  Use to plan or review research figures, trace figure content to sources, link detail figures to an overview, or check exports in the final layout.
+name: academic-figures
+description: Plan and review research figures for theses, papers, slides and meetings. Use to choose what to draw, link detail figures to an overview, trace content to sources, or check final-size exports.
+license: MIT
 ---
 
-# 學術圖表規劃與驗收
+# Academic Figures
 
-## 先決定這張圖要回答什麼
+Plan research figures before anyone draws them, and review them after export. This skill does not draw. Use the diagram or plotting tool the project already uses, and keep the editable source.
 
-1. 先用一句問句寫出這張圖要回答的問題，再決定讀者需要看見的對象、關係或比較。每張圖只回答一個問題。多分圖可以從不同角度回答同一題。
-2. 確認圖放在論文、學術簡報或個人會議的哪裡，以及實際呈現的尺寸。刪掉對回答這題沒有幫助的細節。會改變解讀的條件、分支、單位和限制要留下。
-3. 先提出一張總架構圖與由它拆出的細部圖。沿用來源支持的既有總圖，或由現有來源整理出總圖。每張細部圖都要標明它在總圖的位置。結果圖對回產生該結果的評估步驟。需要調整既有投影片時，先提出這個結構。
+Write the text on a figure in the language of the deliverable. When the user, the project (for example `AGENTS.md` or `CLAUDE.md`) or a school or journal template asks for something different, follow that instead of the defaults here.
 
-## 逐項對回來源
+## Decide what each figure answers
 
-- 為每個方框、箭頭、數字與公式找到出處。用論文章節、程式版本與位置、結果檔版本與欄位等資訊，留下足以回查的紀錄。箭頭要有依據，包含起點、終點與兩者是資料流、控制流或其他關係。
-- 資料不足或來源互相矛盾時，標出待確認的項目，先完成有依據的部分。研究裡沒有的模組、資料或數學關係不得補畫。
-- 名詞首次出現在圖中時，用圖內標籤、圖說或簡報上的說明交代它是什麼、從哪裡來、如何計算（如適用），以及這份研究怎麼用。口頭說明時先說全名或白話名稱，再用縮寫。遇到領域裡已經有固定意思的縮寫，改用全名或其他清楚的稱呼。
+1. Write the question the figure answers as one sentence. Then decide which objects, relations or comparisons the reader needs to see. Give each figure one question. The panels of a multi-panel figure can answer the same question from different angles.
+2. Confirm where the figure goes (thesis, paper, slides or research meeting) and how large it will appear. Drop details that do not help answer the question. Keep the conditions, branches, units and limits that change how the figure is read.
+3. Propose one overview figure first, then the detail figures split from it. Reuse an existing overview when the sources support it, or build one from the current sources. Mark where each detail figure sits in the overview. Link each result figure to the evaluation step that produced it. When the task is to revise existing slides, propose this structure before editing.
 
-## 選工具與保存原始檔
+## Trace every element to a source
 
-- 架構圖、方法圖與流程圖交給 `drawio-research-skill` 或 `academic-diagram`。用 Draw.io 時交付 `.drawio`。用 PowerPoint 時保留可編輯的原生圖形、文字和連接線。
-- 數據圖交給 `scientific-visualization` 或 `plot-from-data`。保留產圖的 Python 程式與資料來源，讓人能重畫同一張圖。
-- 論文版與簡報版分開出檔。依版面調整尺寸、字級與資訊密度，維持配色、符號、字型與名詞一致。
+- Find a source for every box, arrow, number and formula. Record enough to check it again, such as the paper section, the code version and location, or the result file version and column. An arrow needs a source too: its start, its end, and whether it carries data, control or another relation.
+- When data is missing or sources disagree, mark the open items and finish the supported parts first. Do not draw modules, data or math relations that the research does not have.
+- When a term first appears in a figure, explain it in a label, the caption or the slide: what it is, where it comes from, how it is computed (when that applies) and how this research uses it. When presenting aloud, say the full or plain name before the abbreviation. If an abbreviation already has an established, different meaning in the field, use the full name or another clear name.
 
-## 逐張驗收
+## Choose tools and keep the source
 
-用白底（分區可用很淡的底色）、灰色細線與清楚的線形標示關係。把圖輸出成目標尺寸，放回論文版面或投影片逐張看。檢查溢字、重疊、箭頭方向與端點、圖例、單位、分子與分母。確認對比夠、辨識資訊時有顏色以外的線索，再把數字與來源核對一次。修改後重新匯出並查看新版。缺少來源或渲染條件時，在交付時指出哪幾項還待驗收。
+- Draw architecture, method and flow diagrams in an editable tool, such as Draw.io, native PowerPoint shapes, TikZ or SVG. Deliver the editable file. In PowerPoint, keep the shapes, text and connectors native.
+- Make data figures from a script, for example Python with Matplotlib or R with ggplot2. Keep the script and the data source so someone else can redraw the same figure.
+- If a drawing or plotting skill is installed, hand the drawing step to it and keep using this skill to plan and review.
+- Export the paper version and the slide version as separate files. Adjust size, font size and level of detail for each layout. Keep colors, symbols, fonts and terms the same across versions.
 
-## 依需要查閱
+## Review each figure
 
-- [論文圖風格](references/figure-style.md)涵蓋配色、分組、三線表，以及不同場合的取捨。
-- [流程圖慣例](references/flowchart-conventions.md)說明圖形代表什麼、怎麼標判斷分支與檢查連線。
-- [總圖與細部圖](references/overview-and-detail.md)說明如何拆圖、標出細部圖的位置並記錄來源。
-- [驗收清單](references/review-checklist.md)用於交付前逐張檢查，或審查既有圖表。
-- [PowerPoint 原生流程圖範例](references/powerpoint-native-flowchart.md)示範用 `python-pptx` 建立可編輯圖形與有黏附端點的箭頭。
+Use a white background (very light tints can separate groups), thin gray lines and clear line styles for relations. Export each figure at its target size, place it back in the paper layout or on the slide, and look at it there. Check for text that overflows or overlaps, arrow directions and endpoints, legends, units, numerators and denominators. Confirm the contrast is high enough and that color is not the only way to tell items apart. Check the numbers against their sources once more. After each change, export again and look at the new version. When sources or rendering conditions are missing (for example the renderer, the fonts or the final layout), say at delivery which checks are still open.
+
+## References
+
+Read these when the task needs them:
+
+- [Figure style](references/figure-style.md): colors, grouping, three-line tables, and what to change between papers, slides and meetings.
+- [Flowchart conventions](references/flowchart-conventions.md): what each shape means, how to label decision branches and how to check connectors.
+- [Overview and detail figures](references/overview-and-detail.md): how to split figures, mark where a detail figure belongs and record sources.
+- [Review checklist](references/review-checklist.md): check each figure before delivery, or review existing figures.
+- [Native PowerPoint flowchart example](references/powerpoint-native-flowchart.md): build editable shapes and glued arrows with `python-pptx`.

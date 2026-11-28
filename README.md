@@ -1,43 +1,131 @@
-# academic-figures-tw
+# Academic Figures
 
-給碩士論文、學術簡報和個人會議用的 Agent Skill。從每張圖要回答的問題出發，決定該畫什麼、細節留多少，以及交付前怎麼驗收。
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-6f42c1)](https://agentskills.io/)
+[![Release](https://img.shields.io/github/v/release/KageRyo/academic-figures.skill)](https://github.com/KageRyo/academic-figures.skill/releases)
+[![License: MIT](https://img.shields.io/github/license/KageRyo/academic-figures.skill)](LICENSE)
 
-## 安裝
+English | [正體中文](README.zh-TW.md)
 
-如果兩套工具都在用，把 repo 裝到 Codex 的 skills 目錄，再讓 Claude Code 讀同一份。
+An Agent Skill that helps AI agents plan and review figures for theses, papers, academic slides and research meetings. It works with any agent that loads `SKILL.md` files, such as Claude Code, Codex, Cursor, GitHub Copilot and OpenCode.
 
-```bash
-mkdir -p ~/.agents/skills ~/.claude/skills
-git clone https://github.com/KageRyo/academic-figures-tw.git ~/.agents/skills/academic-figures-tw
-if [ ! -e ~/.claude/skills/academic-figures-tw ] && [ ! -L ~/.claude/skills/academic-figures-tw ]; then
-  ln -s ~/.agents/skills/academic-figures-tw ~/.claude/skills/academic-figures-tw
-fi
+The skill does not draw. It decides what each figure should show before drawing starts, and checks the exported figure before you hand it in. Use your usual diagram or plotting tool in between.
+
+## What it does
+
+| Step | What the agent does |
+| --- | --- |
+| Plan | Writes the one question each figure answers, checks where the figure goes and how large it will appear, and proposes an overview figure before any detail figures. |
+| Trace | Finds a source for every box, arrow, number and formula. Marks gaps and conflicts instead of filling them in. |
+| Build | Keeps the editable source (`.drawio`, native PowerPoint shapes, TikZ, a plotting script). Exports the paper and slide versions separately with the same colors and terms. |
+| Review | Looks at each export at its final size and checks text, arrows, legends, units, contrast and numbers. Lists the checks it could not finish. |
+
+## Install
+
+Keep the whole folder: `SKILL.md` links to the files in `references/`. Name the installed folder `academic-figures`. Cursor and the Agent Skills standard require the folder name to match the `name` in `SKILL.md`, so do not keep the repository name `academic-figures.skill`.
+
+### With the skills CLI
+
+[`skills`](https://github.com/vercel-labs/skills) installs Agent Skills for many agents at once. It needs Node.js 22.20 or later.
+
+```sh
+npx skills add KageRyo/academic-figures.skill
 ```
 
-已有 checkout 時，讓兩邊的 skills 目錄連到現有 checkout 即可。只用 Claude Code 時，也可以直接 clone 到 `~/.claude/skills/academic-figures-tw`。已有同名安裝時，先確認它指到哪裡。
+Pick the agents when it asks, or name them with `-a`, for example `-a claude-code -a codex`. Add `-g` to install for your user instead of the current project.
 
-## 怎麼用
+### With git
 
-Codex 用 `$academic-figures-tw`，Claude Code 用 `/academic-figures-tw`。也可以請支援 Agent Skills 的工具直接讀取 [SKILL.md](SKILL.md)。提供要說明的內容、能核對的來源，以及圖會放在哪裡。規劃一組圖時，先提出一張總架構圖，再把需要單獨解釋的部分拆成細部圖。
+Clone once into the shared `~/.agents/skills` folder. Codex reads it directly, and Cursor and OpenCode also read it. Link the same folder for agents that only read their own folder:
 
-畫圖時依用途搭配已安裝的 Skill 或工具。架構圖和流程圖用 `drawio-research-skill`、`academic-diagram` 或 PowerPoint 原生圖形。數據圖用 `scientific-visualization` 或 `plot-from-data`。
+```sh
+git clone https://github.com/KageRyo/academic-figures.skill.git ~/.agents/skills/academic-figures
 
-**示意用法**
+# Claude Code
+mkdir -p ~/.claude/skills
+ln -sn ~/.agents/skills/academic-figures ~/.claude/skills/academic-figures
+```
 
-> 用 `$academic-figures-tw` 幫我規劃一張資料處理總圖和需要的細部圖。根據這份方法說明與程式，寫出每張圖要回答的問題、圖上要放的內容和來源。圖會放進論文與簡報。
+`ln -sn` stops if `~/.claude/skills/academic-figures` already exists. In that case, check where it points before you replace it. On Windows, copy the folder instead of linking it. To update, run `git -C ~/.agents/skills/academic-figures pull`. To stay on a release, run `git -C ~/.agents/skills/academic-figures checkout v0.1.0`.
 
-## 參考文件
+Where each agent looks, and how to call the skill:
 
-- [論文圖風格](references/figure-style.md)
-- [流程圖慣例](references/flowchart-conventions.md)
-- [總圖與細部圖](references/overview-and-detail.md)
-- [逐張驗收清單](references/review-checklist.md)
-- [PowerPoint 原生流程圖範例](references/powerpoint-native-flowchart.md)
+| Agent | For your user | For one project | Call it with |
+| --- | --- | --- | --- |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/academic-figures` | `.claude/skills/academic-figures` | `/academic-figures` |
+| [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/academic-figures` | `.agents/skills/academic-figures` | `$academic-figures`, or choose it from `/skills` |
+| [Cursor](https://cursor.com/docs/skills) | `~/.cursor/skills/academic-figures` or `~/.agents/skills/academic-figures` | `.cursor/skills/academic-figures` or `.agents/skills/academic-figures` | `/academic-figures` |
+| [GitHub Copilot in VS Code](https://code.visualstudio.com/docs/copilot/customization/agent-skills) | `~/.copilot/skills/academic-figures` | `.github/skills/academic-figures` | `/academic-figures` |
+| [OpenCode](https://opencode.ai/docs/skills/) | `~/.config/opencode/skills/academic-figures` or `~/.agents/skills/academic-figures` | `.opencode/skills/academic-figures` or `.agents/skills/academic-figures` | Name the skill in your prompt |
 
-## English
+Each agent also loads the skill on its own when a request matches the description in `SKILL.md`. Folder rules change between versions, so check the linked documentation if the skill does not show up.
 
-An Agent Skill for planning and reviewing figures for master's theses, research presentations, and personal meetings. It helps you give each figure one question, trace its content to sources, link detail figures to an overview, and inspect exports at their final size. Use the drawing or plotting tool that fits your deliverable and keep the editable source.
+### Claude.ai
 
-## 授權
+Download `academic-figures.zip` from the [latest release](https://github.com/KageRyo/academic-figures.skill/releases/latest) and upload it under **Customize > Skills**. Code execution must be turned on. The ZIP holds one `academic-figures/` folder, which is the layout Claude.ai expects.
 
-採 [MIT 授權](LICENSE)。
+### Other agents
+
+Paste this into your agent and let it install the skill:
+
+```text
+Install the academic-figures skill from https://github.com/KageRyo/academic-figures.skill.
+Read README.md and SKILL.md, find where this agent loads skills, and install the whole
+folder there under the name academic-figures. Ask me before installing it for all projects,
+and do not overwrite an existing skill with the same name. Then tell me the installed path
+and how to call the skill. If this agent cannot load skills, say so and show me the manual steps.
+```
+
+If the agent cannot load skills at all, add the text of `SKILL.md` to its project rules or system prompt, and give it a reference file only when the task needs one.
+
+## Use it
+
+Give the agent three things: the content the figure should explain, the sources it can check (paper draft, code, result files), and where the figure will go.
+
+Plan a set of figures:
+
+```text
+Use $academic-figures to plan one overview figure and the detail figures it needs for
+my data pipeline. Base it on docs/method.md and src/. For each figure, write the question
+it answers, what goes on it, and the source of each element. The figures go into my thesis
+and my defense slides.
+```
+
+Review a finished figure:
+
+```text
+/academic-figures Review figures/fig3.pdf as an 88 mm single-column figure. Check the labels,
+arrows and units, and check every number against results/metrics.csv.
+```
+
+Use `$academic-figures` in Codex and `/academic-figures` in Claude Code, Cursor and Copilot.
+
+## Works well with
+
+The skill plans and reviews. These independent projects do the drawing. They are optional, and each has its own license and install steps.
+
+- [drawio-research-skill](https://github.com/HaoyangPing0324/drawio-research-skill): editable Draw.io research diagrams with export-based review.
+- [academic-diagram-skill](https://github.com/plbbl/academic-diagram-skill): architecture and method diagrams styled after published papers.
+- [scientific-visualization](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/scientific-visualization): Matplotlib, Seaborn and Plotly figures for publication.
+- [paper-plot-skills](https://github.com/Trae1ounG/paper-plot-skills): Matplotlib charts in preset paper styles.
+
+Plain tools work too: Draw.io, PowerPoint, TikZ, Matplotlib, ggplot2.
+
+## Files
+
+| Path | Contents |
+| --- | --- |
+| [SKILL.md](SKILL.md) | The instructions the agent reads first. |
+| [references/figure-style.md](references/figure-style.md) | Colors, grouping, three-line tables, and paper, slide and meeting versions. |
+| [references/flowchart-conventions.md](references/flowchart-conventions.md) | Flowchart shapes, decision branches and connectors. |
+| [references/overview-and-detail.md](references/overview-and-detail.md) | Splitting an overview into detail figures and recording sources. |
+| [references/review-checklist.md](references/review-checklist.md) | The checklist for each figure before delivery. |
+| [references/powerpoint-native-flowchart.md](references/powerpoint-native-flowchart.md) | A `python-pptx` example with editable shapes and glued arrows. |
+| [agents/openai.yaml](agents/openai.yaml) | Display name and default prompt for Codex. Other agents ignore it. |
+
+## Moving from academic-figures-tw
+
+Before v0.1.0 the skill was called `academic-figures-tw`. The content never depended on Chinese, so the name dropped the suffix and the instructions are now in English. Figure text follows the language of your deliverable. GitHub redirects the old repository URL. Remove old folders or links named `academic-figures-tw`, install under `academic-figures`, and call `/academic-figures` or `$academic-figures`.
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright © 2026 Chien-Hsun Chang.

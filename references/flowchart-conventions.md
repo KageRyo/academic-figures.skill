@@ -1,22 +1,22 @@
-# 流程圖慣例
+# Flowchart Conventions
 
-| 圖形 | 代表什麼 | 標籤怎麼寫 |
+| Shape | Meaning | How to label it |
 | --- | --- | --- |
-| 橢圓 | 開始或結束 | 寫「開始」、「結束」或可辨認的終止狀態。 |
-| 長方形 | 動作或處理步驟 | 用動詞帶出做的事。 |
-| 菱形 | 判斷 | 在圖形內寫判斷問題，在兩條分支上分別標「是」和「否」。 |
-| 平行四邊形 | 輸入資料 | 寫輸入資料的名稱。 |
-| 圓柱 | 資料庫 | 寫資料庫或資料表的名稱。 |
-| 波浪底文件形 | 產出檔案 | 寫檔案名稱或可辨認的產物。 |
+| Oval | Start or end | Write "Start", "End", or a clear end state. |
+| Rectangle | Action or processing step | Start with a verb that describes the action. |
+| Diamond | Decision | Write the decision question inside the shape. Label the two branches "Yes" and "No". |
+| Parallelogram | Input data | Name the input data. |
+| Cylinder | Database | Name the database or table. |
+| Document shape with a wavy bottom | Output file | Give the file name or identify the output. |
 
-主線採清楚的閱讀方向，從左到右或從上到下。若流程有回圈或例外路徑，沿圖追得到它回到哪一步及何時結束。把分支標籤放在對應的出線旁，留出空間讓線條避開文字和無關的方框。
+Run the main path from left to right or top to bottom. For loops or exception paths, show which step they return to and when they end. Put each branch label beside its outgoing line. Write all labels, including branch labels, in the language of the deliverable. Leave room for lines to avoid text and unrelated boxes.
 
-使用能把兩端黏在圖形上的連接線，箭頭指向接收資料或接著執行的圖形。若同張圖混用資料流和控制流，用線型或短標籤說明。編輯時移動任一端的圖形，確認線端跟著走，再看匯出的箭頭方向與端點。
+Use connectors that attach to shapes at both ends. Point each arrow at the shape that receives the data or runs next. If the chart shows both data flow and control flow, use line styles or short labels to tell them apart. Move the shape at either end while editing and check that the connector follows it. Check arrow directions and endpoints in the export.
 
-## 判斷分支示意
+## Decision Branch Example
 
-這是虛構的流程片段。它回答「欄位檢查後，資料會往哪裡走？」
+This fictional fragment answers "Where does the data go after the field check?"
 
-- 菱形寫「必填欄位都齊全嗎？」
-- 「是」的箭頭指向「整理欄位」的長方形。
-- 「否」的箭頭指向「產生缺漏清單」的長方形。若來源確認有輸出檔案，再接到標示「缺漏清單」的波浪底文件形。
+- Write "Are all required fields present?" in the diamond.
+- Point the "Yes" arrow at the "Clean fields" rectangle.
+- Point the "No" arrow at the "List missing fields" rectangle. If the source confirms that the step produces a file, connect the rectangle to a wavy-bottom document shape labeled "Missing fields list".
