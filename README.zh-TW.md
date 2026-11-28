@@ -19,6 +19,20 @@ Academic Figures 是一個 Agent Skill，讓 AI agent 幫你規劃、驗收論�
 | 出檔 | 保留可編輯的原始檔（`.drawio`、PowerPoint 原生圖形、TikZ、作圖程式）。論文版和簡報版分開出檔，顏色和用詞一致。 |
 | 驗收 | 用最終尺寸逐張看匯出檔，檢查文字、箭頭、圖例、單位、對比和數字。沒做完的檢查會列出來。 |
 
+## 範例
+
+[野外調查範例](examples/field-survey/README.zh-TW.md)用一個虛構的小專案跑完整個流程：Codex 用 `$academic-figures` 規劃圖表，照規劃畫圖，再拿一張帶常見錯誤的草稿來驗收、修正。
+
+| 總架構圖 | 細部圖，附上它在總圖的位置 |
+| --- | --- |
+| ![紀錄處理與評估總圖](examples/field-survey/figures/fig1-overview.png) | ![欄位檢查細部圖，附總圖縮圖](examples/field-survey/figures/fig2-field-check.png) |
+
+| 草稿 | 驗收後 |
+| --- | --- |
+| ![座標軸被截斷、數字打錯的長條圖草稿](examples/field-survey/figures/draft-fig3.png) | ![改成 0 到 100% 並列出筆數的長條圖](examples/field-survey/figures/fig3-completeness.png) |
+
+[驗收報告](examples/field-survey/review.md)抓出了打錯的數字（86.3% 應為 83.6%）、從 0.8 起跳的座標軸、沒有來源的 90% 目標線、紅綠配色、缺少的單位和筆數，以及 5 pt 的小字。[規劃](examples/field-survey/plan.md)也把方法章節和程式之間的矛盾標了出來，沒有自己挑一邊。
+
 ## 安裝
 
 整個資料夾都要留著，`SKILL.md` 會連到 `references/` 裡的檔案。安裝後的資料夾要叫 `academic-figures`。Cursor 和 Agent Skills 標準都要求資料夾名稱跟 `SKILL.md` 裡的 `name` 一致，所以不要沿用 repo 名稱 `academic-figures.skill`。
@@ -96,7 +110,7 @@ and how to call the skill. If this agent cannot load skills, say so and show me 
 並把每個數字跟 results/metrics.csv 對一次。
 ```
 
-Codex 用 `$academic-figures`，Claude Code、Cursor 和 Copilot 用 `/academic-figures`。
+Codex 用 `$academic-figures`，Claude Code、Cursor 和 Copilot 用 `/academic-figures`。找來源、檢查簡報、拆開太擠的圖等其他情境，請看[範例 prompt](examples/prompts.zh-TW.md)。
 
 ## 可以搭配的工具
 
@@ -120,6 +134,7 @@ Codex 用 `$academic-figures`，Claude Code、Cursor 和 Copilot 用 `/academic-
 | [references/review-checklist.md](references/review-checklist.md) | 交付前逐張檢查的清單。 |
 | [references/powerpoint-native-flowchart.md](references/powerpoint-native-flowchart.md) | 用 `python-pptx` 建立可編輯圖形和黏住端點的箭頭。 |
 | [agents/openai.yaml](agents/openai.yaml) | Codex 顯示的名稱和預設提示，其他 agent 會略過。 |
+| [examples/](examples/) | 範例 prompt 和完整範例，agent 用不到這些檔案。 |
 
 ## 從 academic-figures-tw 換過來
 
