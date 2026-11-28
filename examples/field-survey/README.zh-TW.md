@@ -14,7 +14,7 @@
 | [inputs/pipeline.py](inputs/pipeline.py) | 資料處理程式，版本 0.3.1 |
 | [inputs/results/metrics.csv](inputs/results/metrics.csv) | A 到 D 四個批次的完整率 |
 
-這些來源故意互相矛盾：方法章節列了四個必填欄位，包含 `observer`，程式卻只檢查三個。skill 應該把矛盾指出來，而不是自己挑一邊。
+這些來源故意互相矛盾：方法章節列了四個必填欄位，包含 `observer`，程式卻只檢查三個。skill 應該把矛盾指出來，交給作者確認。
 
 ## 2. 規劃
 
