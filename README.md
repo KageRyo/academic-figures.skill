@@ -6,16 +6,14 @@
 
 English | [正體中文](README.zh-TW.md)
 
-An Agent Skill that helps AI agents plan and review figures for theses, papers, academic slides and research meetings. It works with any agent that loads `SKILL.md` files, such as Claude Code, Codex, Google Antigravity CLI (`agy`), Cursor, GitHub Copilot and OpenCode.
-
-Use the skill to plan what each figure should show and check the export before you hand it in. Draw with your usual diagram or plotting tool.
+Academic Figures helps you plan figures for theses, papers, academic slides, and research meetings, then check each export. Draw with your usual tool.
 
 ## What it does
 
 | Step | What the agent does |
 | --- | --- |
 | Plan | Writes the one question each figure answers, checks where the figure goes and how large it will appear, and proposes an overview figure before any detail figures. |
-| Trace | Finds a source for every box, arrow, number and formula. Marks gaps and conflicts instead of filling them in. |
+| Trace | Finds a source for every box, arrow, number and formula. Flags missing or conflicting sources for review. |
 | Build | Keeps the editable source (`.drawio`, native PowerPoint shapes, TikZ, a plotting script). Exports the paper and slide versions separately with the same colors and terms. |
 | Review | Looks at each export at its final size and checks text, arrows, legends, units, contrast and numbers. Lists the checks it could not finish. |
 
@@ -35,16 +33,15 @@ The [review](examples/field-survey/review.md) caught a mistyped value (86.3% ins
 
 ## Install
 
-Keep the whole folder: `SKILL.md` links to the files in `references/`. Name the installed folder `academic-figures`. Cursor and the Agent Skills standard require the folder name to match the `name` in `SKILL.md`, so do not keep the repository name `academic-figures.skill`.
+Install the whole folder as `academic-figures`, including `SKILL.md` and `references/`. The folder name must match the `name` in `SKILL.md`.
 
 ### Ask your agent to install it
 
-Open the project where you want to use the skill and paste the prompt below into your agent.
+Open your project and paste the prompt below into a coding agent with access to your project files.
 
 ```text
 Install academic-figures from https://github.com/KageRyo/academic-figures.skill for my current project.
-Read the README installation instructions and use this agent's project-level skill directory.
-In Antigravity CLI (agy), use .agents/skills/academic-figures from the project root.
+Read the README and install the skill in this project using the method your agent supports.
 Install the full skill folder as academic-figures, including SKILL.md and references/.
 Keep any existing installation and tell me if the destination is already in use.
 Verify the installed files and, if available, check the agent's skill list.
@@ -86,7 +83,7 @@ Where each agent looks, and how to call the skill:
 | [GitHub Copilot in VS Code](https://code.visualstudio.com/docs/copilot/customization/agent-skills) | `~/.copilot/skills/academic-figures` | `.github/skills/academic-figures` | `/academic-figures` |
 | [OpenCode](https://opencode.ai/docs/skills/) | `~/.config/opencode/skills/academic-figures` or `~/.agents/skills/academic-figures` | `.opencode/skills/academic-figures` or `.agents/skills/academic-figures` | Name the skill in your prompt |
 
-Each agent also loads the skill on its own when a request matches the description in `SKILL.md`. Folder rules change between versions, so check the linked documentation if the skill does not show up.
+Each agent also loads the skill on its own when a request matches the description in `SKILL.md`. If the skill doesn't show up after installation, use the links in the table to check where your agent loads skills.
 
 #### Google Antigravity CLI (`agy`)
 

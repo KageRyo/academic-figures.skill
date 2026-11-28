@@ -6,16 +6,14 @@
 
 [English](README.md) | 正體中文
 
-Academic Figures 是一個 Agent Skill，讓 AI agent 幫你規劃、驗收論文、學術簡報和研究會議要用的圖。Claude Code、Codex、Google Antigravity CLI（`agy`）、Cursor、GitHub Copilot、OpenCode 這類能載入 `SKILL.md` 的 agent 都能用。
-
-這個 skill 幫你規劃和檢查圖表，畫圖時用你平常的工具就好。
+Academic Figures 幫你規劃論文、學術簡報和研究會議要用的圖，匯出後再逐張檢查。畫圖用你平常的工具就好。
 
 ## 它會做什麼
 
 | 階段 | agent 會做的事 |
 | --- | --- |
 | 規劃 | 替每張圖寫下它要回答的一個問題，確認圖放在哪裡、實際多大。先提總架構圖，再拆細部圖。 |
-| 核對來源 | 每個方框、箭頭、數字和公式都找到出處。資料不足或來源互相矛盾時，標出來，不自己補。 |
+| 核對來源 | 替每個方框、箭頭、數字和公式找出處。資料不足或來源互相矛盾時，標出待確認的地方。 |
 | 出檔 | 保留可編輯的原始檔（`.drawio`、PowerPoint 原生圖形、TikZ、作圖程式）。論文版和簡報版分開出檔，顏色和用詞一致。 |
 | 驗收 | 用最終尺寸逐張看匯出檔，檢查文字、箭頭、圖例、單位、對比和數字。沒做完的檢查會列出來。 |
 
@@ -35,16 +33,15 @@ Academic Figures 是一個 Agent Skill，讓 AI agent 幫你規劃、驗收論�
 
 ## 安裝
 
-整個資料夾都要留著，`SKILL.md` 會連到 `references/` 裡的檔案。安裝後的資料夾要叫 `academic-figures`。Cursor 和 Agent Skills 標準都要求資料夾名稱跟 `SKILL.md` 裡的 `name` 一致，所以不要沿用 repo 名稱 `academic-figures.skill`。
+把整個資料夾裝成 `academic-figures`，保留 `SKILL.md` 和 `references/`。資料夾名稱要跟 `SKILL.md` 裡的 `name` 一致。
 
 ### 貼 prompt 給 agent 安裝
 
-打開你想使用這個 skill 的專案，再把下面的 prompt 貼給 agent。
+打開專案，再把下面的 prompt 貼給能存取專案檔案的 agent。
 
 ```text
 請從 https://github.com/KageRyo/academic-figures.skill 把 academic-figures 安裝到我目前的專案。
-先看 README 的安裝說明，再用目前這個 agent 支援的專案 skill 路徑。
-如果是 Antigravity CLI（agy），請裝在專案根目錄下的 .agents/skills/academic-figures。
+先看 README，再用你支援的方式把 skill 安裝到目前的專案。
 把整個 skill 資料夾裝進去，包含 SKILL.md 和 references/。
 如果目的地已經有檔案或連結，請保留原本的安裝並告訴我。
 裝完檢查檔案是否齊全，如果 agent 有 skill 清單，也確認清單裡找得到它。
@@ -86,7 +83,7 @@ ln -sn ~/.agents/skills/academic-figures ~/.claude/skills/academic-figures
 | [VS Code 的 GitHub Copilot](https://code.visualstudio.com/docs/copilot/customization/agent-skills) | `~/.copilot/skills/academic-figures` | `.github/skills/academic-figures` | `/academic-figures` |
 | [OpenCode](https://opencode.ai/docs/skills/) | `~/.config/opencode/skills/academic-figures` 或 `~/.agents/skills/academic-figures` | `.opencode/skills/academic-figures` 或 `.agents/skills/academic-figures` | 在提示裡直接寫 skill 名稱 |
 
-需求符合 `SKILL.md` 的描述時，agent 也會自己載入這個 skill。各家的資料夾規則會隨版本調整，裝了卻沒出現的話，請對照表格裡連結的官方文件。
+需求符合 `SKILL.md` 的描述時，agent 也會自己載入這個 skill。安裝後如果找不到 skill，請用上表的連結確認你的 agent 讀哪個資料夾。
 
 #### Google Antigravity CLI（`agy`）
 
