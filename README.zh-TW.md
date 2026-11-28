@@ -8,7 +8,7 @@
 
 Academic Figures 是一個 Agent Skill，讓 AI agent 幫你規劃、驗收論文、學術簡報和研究會議要用的圖。Claude Code、Codex、Google Antigravity CLI（`agy`）、Cursor、GitHub Copilot、OpenCode 這類能載入 `SKILL.md` 的 agent 都能用。
 
-這個 skill 不負責畫圖。動手畫之前，它先決定每張圖要放什麼；圖匯出後、交出去之前，它再逐張檢查。畫圖時用你平常的工具就好。
+這個 skill 幫你規劃和檢查圖表，畫圖時用你平常的工具就好。
 
 ## 它會做什麼
 
@@ -31,7 +31,7 @@ Academic Figures 是一個 Agent Skill，讓 AI agent 幫你規劃、驗收論�
 | --- | --- |
 | ![座標軸被截斷、數字打錯的長條圖草稿](examples/field-survey/figures/draft-fig3.png) | ![改成 0 到 100% 並列出筆數的長條圖](examples/field-survey/figures/fig3-completeness.png) |
 
-[驗收報告](examples/field-survey/review.md)抓出了打錯的數字（86.3% 應為 83.6%）、從 0.8 起跳的座標軸、沒有來源的 90% 目標線、紅綠配色、缺少的單位和筆數，以及 5 pt 的小字。[規劃](examples/field-survey/plan.md)也把方法章節和程式之間的矛盾標了出來，沒有自己挑一邊。
+[驗收報告](examples/field-survey/review.md)抓出了打錯的數字（86.3% 應為 83.6%）、從 0.8 起跳的座標軸、沒有來源的 90% 目標線、紅綠配色、缺少的單位和筆數，以及 5 pt 的小字。[規劃](examples/field-survey/plan.md)也把方法章節和程式之間的矛盾標了出來。
 
 ## 安裝
 
@@ -129,14 +129,12 @@ Codex 用 `$academic-figures`，Claude Code、Antigravity CLI、Cursor 和 Copil
 
 ## 可以搭配的工具
 
-這個 skill 管規劃和驗收，畫圖可以交給下面這些獨立專案。裝不裝都可以，授權和安裝方式請看各專案的說明。
+畫圖可以用 Draw.io、PowerPoint、TikZ、Matplotlib 或 ggplot2。下面也列了幾個可搭配的 skill，安裝方式和授權請看各專案的說明。
 
 - [drawio-research-skill](https://github.com/HaoyangPing0324/drawio-research-skill)：畫可編輯的 Draw.io 研究圖，匯出後會自己檢查。
 - [academic-diagram-skill](https://github.com/plbbl/academic-diagram-skill)：參考已發表論文的風格，畫架構圖和方法圖。
 - [scientific-visualization](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/scientific-visualization)：用 Matplotlib、Seaborn、Plotly 做投稿用的數據圖。
 - [paper-plot-skills](https://github.com/Trae1ounG/paper-plot-skills)：用預設的論文風格畫 Matplotlib 圖表。
-
-不裝 skill 也行，Draw.io、PowerPoint、TikZ、Matplotlib、ggplot2 都能直接用。
 
 ## 檔案
 
@@ -149,11 +147,7 @@ Codex 用 `$academic-figures`，Claude Code、Antigravity CLI、Cursor 和 Copil
 | [references/review-checklist.md](references/review-checklist.md) | 交付前逐張檢查的清單。 |
 | [references/powerpoint-native-flowchart.md](references/powerpoint-native-flowchart.md) | 用 `python-pptx` 建立可編輯圖形和黏住端點的箭頭。 |
 | [agents/openai.yaml](agents/openai.yaml) | Codex 顯示的名稱和預設提示，其他 agent 會略過。 |
-| [examples/](examples/) | 範例 prompt 和完整範例，agent 用不到這些檔案。 |
-
-## 從 academic-figures-tw 換過來
-
-v0.1.0 之前，這個 skill 叫 `academic-figures-tw`。它的內容跟中文無關，所以名稱拿掉了 `-tw`，指示也改成英文；圖上的文字跟著論文、簡報等成品的語言走。GitHub 會把舊的 repo 網址自動轉到新網址。請刪掉舊的 `academic-figures-tw` 資料夾或連結，改裝成 `academic-figures`，之後用 `/academic-figures` 或 `$academic-figures` 叫用。
+| [examples/](examples/) | 範例 prompt 和完整範例。 |
 
 ## 授權
 
