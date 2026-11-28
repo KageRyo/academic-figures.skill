@@ -6,9 +6,7 @@
 
 English | [正體中文](README.zh-TW.md)
 
-An Agent Skill that helps AI agents plan and review figures for theses, papers, academic slides and research meetings. It works with any agent that loads `SKILL.md` files, such as Claude Code, Codex, Google Antigravity CLI (`agy`), Cursor, GitHub Copilot and OpenCode.
-
-Use the skill to plan what each figure should show and check the export before you hand it in. Draw with your usual diagram or plotting tool.
+Academic Figures helps you plan figures for theses, papers, academic slides, and research meetings, then check each export. Draw with your usual tool.
 
 ## What it does
 
@@ -43,7 +41,7 @@ Open your project and paste the prompt below into a coding agent with access to 
 
 ```text
 Install academic-figures from https://github.com/KageRyo/academic-figures.skill for my current project.
-Read the repository's installation instructions and use your client's documented project-level install method.
+Read the README and install the skill in this project using the method your agent supports.
 Install the full skill folder as academic-figures, including SKILL.md and references/.
 Keep any existing installation and tell me if the destination is already in use.
 Verify the installed files and, if available, check the agent's skill list.
@@ -85,7 +83,7 @@ Where each agent looks, and how to call the skill:
 | [GitHub Copilot in VS Code](https://code.visualstudio.com/docs/copilot/customization/agent-skills) | `~/.copilot/skills/academic-figures` | `.github/skills/academic-figures` | `/academic-figures` |
 | [OpenCode](https://opencode.ai/docs/skills/) | `~/.config/opencode/skills/academic-figures` or `~/.agents/skills/academic-figures` | `.opencode/skills/academic-figures` or `.agents/skills/academic-figures` | Name the skill in your prompt |
 
-Each agent also loads the skill on its own when a request matches the description in `SKILL.md`. Folder rules change between versions, so check the linked documentation if the skill does not show up.
+Each agent also loads the skill on its own when a request matches the description in `SKILL.md`. If the skill doesn't show up after installation, use the links in the table to check where your agent loads skills.
 
 #### Google Antigravity CLI (`agy`)
 
