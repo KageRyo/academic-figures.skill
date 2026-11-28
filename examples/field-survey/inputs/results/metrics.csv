@@ -1,0 +1,5 @@
+batch,input_records,complete_records,completeness_rate
+A,120,114,0.950
+B,98,86,0.878
+C,135,131,0.970
+D,110,92,0.836

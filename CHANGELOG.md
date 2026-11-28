@@ -4,6 +4,11 @@ Notable changes are listed here. This project follows [Semantic Versioning](http
 
 ## [Unreleased]
 
+### Added
+
+- Prompt examples for eight common situations, in English and Traditional Chinese.
+- A worked example on a made-up project: the plan and the review written by Codex with the skill, the figures drawn from the plan, their scripts, and a draft before and after review.
+
 ## [0.1.0] - 2026-11-28
 
 First release.

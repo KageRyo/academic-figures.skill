@@ -19,6 +19,20 @@ The skill does not draw. It decides what each figure should show before drawing 
 | Build | Keeps the editable source (`.drawio`, native PowerPoint shapes, TikZ, a plotting script). Exports the paper and slide versions separately with the same colors and terms. |
 | Review | Looks at each export at its final size and checks text, arrows, legends, units, contrast and numbers. Lists the checks it could not finish. |
 
+## Example
+
+The [field survey example](examples/field-survey/) runs the skill on a small made-up project. Codex planned the figures with `$academic-figures`, the figures were drawn from that plan, and a draft with common mistakes was reviewed and fixed.
+
+| Overview figure | Detail figure, with its place in the overview |
+| --- | --- |
+| ![Overview of record processing and evaluation](examples/field-survey/figures/fig1-overview.png) | ![Field check detail with a thumbnail of the overview](examples/field-survey/figures/fig2-field-check.png) |
+
+| Draft | After the review |
+| --- | --- |
+| ![Draft bar chart with a truncated axis and a mistyped value](examples/field-survey/figures/draft-fig3.png) | ![Revised bar chart on a 0 to 100 percent scale with counts](examples/field-survey/figures/fig3-completeness.png) |
+
+The [review](examples/field-survey/review.md) caught a mistyped value (86.3% instead of 83.6%), an axis that started at 0.8, a 90% target line with no source, red and green fills, missing units and counts, and 5 pt text. The [plan](examples/field-survey/plan.md) also flagged a conflict between the method text and the code instead of picking a side.
+
 ## Install
 
 Keep the whole folder: `SKILL.md` links to the files in `references/`. Name the installed folder `academic-figures`. Cursor and the Agent Skills standard require the folder name to match the `name` in `SKILL.md`, so do not keep the repository name `academic-figures.skill`.
@@ -97,7 +111,7 @@ Review a finished figure:
 arrows and units, and check every number against results/metrics.csv.
 ```
 
-Use `$academic-figures` in Codex and `/academic-figures` in Claude Code, Cursor and Copilot.
+Use `$academic-figures` in Codex and `/academic-figures` in Claude Code, Cursor and Copilot. For tracing sources, reviewing slides, splitting a crowded figure and more, see the [prompt examples](examples/prompts.md).
 
 ## Works well with
 
@@ -121,6 +135,7 @@ Plain tools work too: Draw.io, PowerPoint, TikZ, Matplotlib, ggplot2.
 | [references/review-checklist.md](references/review-checklist.md) | The checklist for each figure before delivery. |
 | [references/powerpoint-native-flowchart.md](references/powerpoint-native-flowchart.md) | A `python-pptx` example with editable shapes and glued arrows. |
 | [agents/openai.yaml](agents/openai.yaml) | Display name and default prompt for Codex. Other agents ignore it. |
+| [examples/](examples/) | Prompt examples and a worked example. Agents do not need these files. |
 
 ## Moving from academic-figures-tw
 
