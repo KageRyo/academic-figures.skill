@@ -1,32 +1,32 @@
-# 總圖與細部圖
+# Overview and Detail Figures
 
-## 先提總圖，再決定拆哪裡
+## Start with an Overview, Then Choose What to Expand
 
-1. 先提出一張總架構圖，交代主要輸入、處理階段、輸出與它們之間的關係。把次要流程收進所屬的主節點。沿用既有總圖時，確認它對應這次使用的研究或程式版本。
-2. 只有某個局部需要回答獨立的問題時才拆細部圖。每張細部圖記下對應的總圖節點或範圍。細部圖的對外輸入、輸出與方向要和總圖對得起來。數據結果也對回總圖中產生結果的步驟。
-3. 每張細部圖放上總圖縮圖，用紅框標出展開的位置，再加上節點名稱或編號。版面放不下縮圖時，用和總圖一致的名稱或編號標在圖題或圖說。若橫跨多個相連節點，把實際範圍標出來。
+1. Propose an architecture overview showing the main inputs, processing stages, outputs, and how they relate. Group minor steps under the main nodes they belong to. If you reuse an overview, check that it matches the version of the research or code in use.
+2. Make a detail figure only when part of the overview needs to answer its own question. Record which node or section of the overview each detail figure covers. Match its external inputs, outputs, and direction to the overview. Link data results to the step in the overview that produced them.
+3. Put a thumbnail of the overview on each detail figure. Mark the expanded area with a red box and add the node name or number. If there is no room for a thumbnail, use the same name or number as the overview in the figure title or caption. If the detail spans several connected nodes, mark the full area it covers.
 
-## 來源怎麼記
+## How to Record Sources
 
-在圖稿旁的工作筆記記下每個方框、箭頭、數字和公式的來源。正文或圖說保留讀者解讀時需要的引用與定義。
+Record the source of each box, arrow, number, and formula in working notes alongside the figure draft. Keep the citations and definitions readers need in the main text or caption.
 
-| 內容 | 回查時要找得到什麼 |
+| Element | What to record |
 | --- | --- |
-| 方框 | 論文章節或程式位置，以及對應的模組、資料或操作。 |
-| 箭頭 | 起點、終點、方向，以及來源裡實際傳遞的資料或控制條件。 |
-| 數字 | 結果檔版本、欄列或篩選條件、單位、彙整方式。 |
-| 公式 | 論文的式號或程式的計算位置，以及符號、分子與分母的定義。 |
+| Box | The paper section or code location and the matching module, data, or operation. |
+| Arrow | The start, end, and direction, plus the data or control conditions actually passed in the source. |
+| Number | The results file version, rows and columns or filter conditions, units, and how the values were aggregated. |
+| Formula | The equation number in the paper or where the code calculates it, plus definitions of the symbols, numerator, and denominator. |
 
-同一條來源可支援多個圖面元素，紀錄要看得出各自對應到哪裡。來源說法不一致時，先標出差異，涉及這段的圖稿留待核對。
+A source can support several elements. Make each link clear in the notes. If sources disagree, mark the difference and leave the affected part of the draft pending review.
 
-## 拆圖示意
+## Example of Splitting a Figure
 
-這是虛構的示意，假設來源已確認有資料檢查、整理與評估三個步驟。
+In this fictional example, assume the sources confirm that the process checks, cleans, and evaluates the data.
 
-| 圖 | 想回答的問題 | 總圖的位置 |
+| Figure | Question it answers | Where it fits in the overview |
 | --- | --- | --- |
-| 總架構圖 | 原始資料怎麼走到評估結果？ | 顯示主要流程。 |
-| 檢查細部圖 | 欄位缺漏時，資料會走哪條分支？ | 用紅框圈住「資料檢查」，並加上同名標籤。 |
-| 評估結果圖 | 各批資料的完整率如何比較？ | 在圖說標明對應「評估」。版面足夠時附縮圖。 |
+| Architecture overview | How does raw data lead to evaluation results? | Show the main flow. |
+| Data check detail | Which branch does the data take when fields are missing? | Draw a red box around "Data Check" and use the same label. |
+| Evaluation results figure | How do completeness rates compare across batches? | Name "Evaluation" in the caption. Include a thumbnail if there is room. |
 
-「完整率」首次出現時，在這個示意裡定義成同一批次中，必填欄位齊全的紀錄占全部輸入紀錄的比例。分子來自欄位檢查結果，分母來自該批輸入紀錄，用於比較各批資料的完整情形。
+At first use, define "completeness rate" for this example as the share of a batch's input records with all required fields present. Take the numerator from the field check results and the denominator from the batch's input records. Use the rate to compare completeness across batches.

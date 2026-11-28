@@ -1,6 +1,6 @@
-# PowerPoint 原生流程圖最小範例
+# Minimal Flowchart Example with Native PowerPoint Shapes
 
-這段虛構的流程片段示意「檢查資料後，接著做什麼？」在已有 `python-pptx` 的環境執行程式，會在目前目錄產生 `flowchart-example.pptx`。兩個長方形、文字和箭頭都能在 PowerPoint 裡編輯。
+This fictional fragment answers "What happens after the records are checked?" Run the code with `python-pptx` installed to create `flowchart-example.pptx` in the current directory. Both rectangles, their text, and the arrow are editable in PowerPoint.
 
 ```python
 from pptx import Presentation
@@ -36,21 +36,21 @@ def add_step(label, left_cm):
     return shape
 
 
-check = add_step("檢查資料", 3)
-organize = add_step("整理欄位", 13)
+check = add_step("Check records", 3)
+organize = add_step("Clean fields", 13)
 center_y = check.top + check.height // 2
 connector = slide.shapes.add_connector(
     MSO_CONNECTOR.STRAIGHT,
     check.left + check.width, center_y,
     organize.left, center_y,
 )
-# 長方形的連接點：3 是右側中央，1 是左側中央。
+# On a rectangle, point 3 is at the center of the right edge and point 1 is at the center of the left edge.
 connector.begin_connect(check, 3)
 connector.end_connect(organize, 1)
 connector.line.color.rgb = ink
 connector.line.width = Pt(1)
 
-# python-pptx 的 LineFormat 沒有箭頭設定，直接設定連接線末端的 DrawingML。
+# LineFormat in python-pptx has no arrowhead setting. Set the connector end in DrawingML.
 arrow = OxmlElement("a:tailEnd")
 arrow.set("type", "triangle")
 connector._element.spPr.ln.append(arrow)
@@ -58,6 +58,6 @@ connector._element.spPr.ln.append(arrow)
 presentation.save("flowchart-example.pptx")
 ```
 
-`begin_connect()` 和 `end_connect()` 會寫入兩端的圖形 ID 與連接點索引。範例使用兩個長方形。換成菱形等其他圖形時，先確認連接點索引，再打開檔案拖動兩端的圖形。這兩個 API 仍屬實驗性，非長方形的連接點可能對不準。[python-pptx 圖形與連接線 API](https://python-pptx.readthedocs.io/en/latest/api/shapes.html#connector-objects)
+`begin_connect()` and `end_connect()` write the shape ID and connection point index at each end. This example uses two rectangles. If you switch to shapes such as diamonds, check the connection point indices first. Then open the file and drag the shapes at both ends. These two methods are experimental. Connection points may be misaligned on shapes other than rectangles. [python-pptx shapes and connectors API](https://python-pptx.readthedocs.io/en/latest/api/shapes.html#connector-objects)
 
-範例透過內部 XML 介面加入 `a:tailEnd`。改用其他版本的套件後，重新產檔並確認箭頭指向第二個方框。驗收時在 PowerPoint 分別移動兩個方框，確認各自的線端仍黏在圖形上。[Microsoft Open XML 的 `TailEnd` 文件](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.drawing.tailend?view=openxml-3.0.1)
+The example adds `a:tailEnd` through the internal XML interface. After switching package versions, regenerate the file and check that the arrow points to the second box. When reviewing the file in PowerPoint, move each box and check that its connector end stays attached. [Microsoft Open XML `TailEnd` documentation](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.drawing.tailend?view=openxml-3.0.1)

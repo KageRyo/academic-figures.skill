@@ -1,24 +1,24 @@
-# 逐張驗收清單
+# Checklist for Each Figure
 
-先匯出最新版本。論文圖放回目標欄寬，簡報圖放回投影片並以播放尺寸檢查。個人會議版用實際分享的畫面大小看。
+Export the latest version first. Place thesis and paper figures at the target column width. Put slide figures back on their slides and check them at presentation size. View research meeting figures at the size you will share on screen.
 
-## 內容與來源
+## Content and Sources
 
-- [ ] 這張圖能回答事先寫下的那個問題。
-- [ ] 每個方框、箭頭、數字與公式都有可回查的來源。數字依同一版本的結果檔核對，包含篩選條件、單位與四捨五入。
-- [ ] 有比例或比率時，分子、分母和計算範圍都對得上來源。誤差線、區間、樣本數與缺漏的意思有交代。
-- [ ] 第一次出現的名詞與縮寫有說明，圖說或標籤用詞和來源一致。
-- [ ] 細部圖可在總圖找到對應範圍。輸入、輸出與方向一致。
+- [ ] Check that the figure answers the question written before making it.
+- [ ] Trace every box, arrow, number, and formula to a source. Check the numbers against the same version of the results file, including filters, units, and rounding.
+- [ ] For proportions or rates, match the numerator, denominator, and what the calculation covers to the source. Explain what error bars, intervals, sample sizes, and missing values mean.
+- [ ] Explain terms and abbreviations at first use. Match the wording in captions or labels to the sources.
+- [ ] Locate the area each detail figure covers in the overview. Check that inputs, outputs, and direction match.
 
-## 目標尺寸下的圖面
+## Appearance at the Target Size
 
-- [ ] 逐張查看匯出檔，確認文字完整、沒有溢出或互相重疊，圖例、圖軸、單位和分圖標籤都清楚。
-- [ ] 沿每條箭頭核對起點、終點和方向。判斷分支的「是／否」放在對應的線旁，拖動圖形時連接線的端點會跟著移動。
-- [ ] 文字與背景、相鄰線條和資料系列有足夠對比。灰階仍能辨認關鍵差異，並檢查常見色覺差異下是否容易混淆。必要時加線型、點形或直接標籤。
-- [ ] 有逐步播放的圖，在每一步和最後的完整狀態都能讀清楚。
+- [ ] Inspect each exported figure. Check that all text fits and stays visible without overlap. Make sure legends, axes, units, and panel labels are clear.
+- [ ] Trace each arrow and check its start, end, and direction. Check that the "Yes" and "No" labels in the deliverable's language sit beside the matching branch lines. Drag the shapes and check that the connector ends follow them.
+- [ ] Check for enough contrast between text and its background, between adjacent lines, and between data series. Check that key differences stay clear in grayscale and with common forms of color vision deficiency. Add line styles, marker shapes, or direct labels as needed.
+- [ ] If a figure builds step by step, check readability at each step and in the complete final state.
 
-## 交付
+## Delivery
 
-- [ ] 架構圖附 `.drawio` 或含原生圖形的 `.pptx`。數據圖附 Python 程式和足以回查的資料來源。
-- [ ] 論文版和簡報版各自出檔，顏色含義、符號、字型和名詞一致。
-- [ ] 修正後重新匯出，回看最新一版。閱覽、來源比對或播放測試尚未完成時，逐項註明。
+- [ ] Include the editable source for architecture diagrams (for example, `.drawio`, `.pptx` with native shapes, `.svg`, or TikZ). For data figures, include the plotting script (for example, Python or R) and a data source that lets readers check the figure.
+- [ ] Export the thesis or paper version and the slide version as separate files. Keep color meanings, symbols, fonts, and terms consistent.
+- [ ] Export again after corrections and review the latest version. List any visual review, source check, or playback test still pending.

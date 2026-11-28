@@ -1,26 +1,26 @@
-# 論文圖風格
+# Figure Style for Papers
 
-## 圖面與配色
+## Layout and Color
 
-- 圖面以白底為主，模組用白底、灰色細框，連線用灰色細線和小箭頭。流程圖依圖形的意義保留橢圓、菱形等標準形狀。同類物件用一致的字級、線寬和間距。
-- 需要區隔同一張圖裡的群組（例如訓練、部署、評估）時，用很淡的分區底色或細虛線分組框，依閱讀順序加上 `(a)`、`(b)`、`(c)` 標籤，並讓圖說用同一套標籤對應。會議論文的方法總覽圖常這樣分區。
-- 整張圖只讓一個關鍵模組用深色填滿、白字；同一個東西出現在別處時用同色系的淺色，讓讀者一眼對上。
-- 顏色用來傳達類別、狀態或正在看的範圍。同一種顏色在一組圖裡維持同一個意思。重要差異同時用文字、線型、點形或位置標示，轉成灰階時仍能判讀。
-- 拿掉漸層、陰影、emoji 和裝飾性動畫，也不要把整份簡報的每一塊內容都做成同一種粉彩圓角卡片。複雜流程確實需要逐步說明時，簡報才使用動畫。完整狀態要能靜態查看。
-- 小圖示只用在能幫助辨認對象的地方。用單色開放授權圖示，例如 Lucide。Lucide 主要採 ISC，部分源自 Feather 的圖示採 MIT。採用前確認所選圖示的條款，依規定保留授權資訊。[Lucide 授權](https://lucide.dev/license)
+- Use a white background by default. Give modules white fills and thin gray borders. Use thin gray connectors with small arrowheads. Keep standard flowchart shapes such as ovals and diamonds where their meanings apply. Use consistent font sizes, line widths, and spacing for objects of the same type.
+- To separate groups in one figure, such as training, deployment, and evaluation, use very pale backgrounds or thin dashed outlines. Label them `(a)`, `(b)`, and `(c)` in reading order. Use the same labels in the caption. This layout is common in methods overviews for conference papers.
+- Use a dark fill and white text for only one key module in the figure. Wherever the same module appears again, use a lighter shade of the same color so readers can match it at a glance.
+- Use color to show categories, states, or the part in focus. Give each color the same meaning across the set of figures. Also mark key differences with text, line styles, marker shapes, or position so they remain clear in grayscale.
+- Remove gradients, shadows, emoji, and decorative animations. Avoid using the same pastel card with rounded corners for every block in a slide deck. Animate slides only when a complex process needs a step-by-step explanation. Make the complete state viewable as a static figure.
+- Use small icons only where they help identify an object. Choose single-color icons with an open license, such as Lucide. Lucide mainly uses the ISC license. Icons that come from Feather use the MIT license. Check the terms for the chosen icons and keep the required license information. [Lucide license](https://lucide.dev/license)
 
-## 表格與數據圖
+## Tables and Data Figures
 
-- 需要查精確值時用表格。重點是趨勢、分布或差異時，用能直接看出該關係的圖。
-- 表格採三線表（`booktabs`），用表頂、欄名下方及表底的水平線界定結構，省略直線格框。單位放在欄名或表註，同欄的數字對齊，精度依來源與用途決定。
-- 數據圖把變數名稱、單位和必要的比較條件留在圖軸、圖例或圖說裡。圖中若有區間，交代它表示什麼。
+- Use a table when readers need to look up exact values. To show a trend, distribution, or difference, choose a plot that shows that relation directly.
+- Use a three-line table (`booktabs`). Place horizontal rules at the top, below the column headings, and at the bottom. Leave out vertical grid lines. Put units in the column headings or a table note. Align numbers within each column and choose precision based on the source and purpose.
+- Keep variable names, units, and any conditions needed for comparison in the axes, legend, or caption. If the plot shows an interval, explain what it represents.
 
-## 同一張圖的不同版本
+## Versions of the Same Figure
 
-| 用途 | 留下哪些細節 |
+| Use | Details to keep |
 | --- | --- |
-| 論文 | 用目標欄寬排版。圖說交代讀懂這張圖所需的名詞、條件與區間定義。 |
-| 學術簡報 | 放大會用到的標籤，拿掉口頭就能補充的實作細節。圖軸、單位和比較條件仍要可讀。 |
-| 個人會議 | 保留這次要討論的節點、卡住的地方或待決定的部分。草稿上直接標出尚待確認的資訊。 |
+| Thesis or paper | Lay out the figure at the target column width. Use the caption to explain the terms, conditions, and interval definitions needed to read it. |
+| Academic slides | Enlarge the labels you will use. Omit implementation details you can explain aloud. Keep axes, units, and comparison conditions readable. |
+| Research meeting (lab or advisor meeting) | Keep the nodes for discussion, any sticking points, and decisions still open. Mark information that needs checking directly on the draft. |
 
-論文版與簡報版各自出檔，沿用同一套顏色含義、符號、字型與用詞。縮小後難讀就調整配置或拆圖，讓目標尺寸下的文字和線條仍清楚。
+Export the thesis or paper version and the slide version as separate files. Keep color meanings, symbols, fonts, and terms consistent. If the figure is hard to read at a smaller size, adjust the layout or split it so the text and lines stay clear at the target size.
