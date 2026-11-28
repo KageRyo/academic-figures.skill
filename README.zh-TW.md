@@ -151,10 +151,6 @@ Codex 用 `$academic-figures`，Claude Code、Antigravity CLI、Cursor 和 Copil
 | [agents/openai.yaml](agents/openai.yaml) | Codex 顯示的名稱和預設提示，其他 agent 會略過。 |
 | [examples/](examples/) | 範例 prompt 和完整範例，agent 用不到這些檔案。 |
 
-## 從 academic-figures-tw 換過來
-
-v0.1.0 之前，這個 skill 叫 `academic-figures-tw`。它的內容跟中文無關，所以名稱拿掉了 `-tw`，指示也改成英文；圖上的文字跟著論文、簡報等成品的語言走。GitHub 會把舊的 repo 網址自動轉到新網址。請刪掉舊的 `academic-figures-tw` 資料夾或連結，改裝成 `academic-figures`，之後用 `/academic-figures` 或 `$academic-figures` 叫用。
-
 ## 授權
 
 採 [MIT 授權](LICENSE)。Copyright © 2026 Chien-Hsun Chang。

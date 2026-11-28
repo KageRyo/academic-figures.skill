@@ -152,10 +152,6 @@ Plain tools work too: Draw.io, PowerPoint, TikZ, Matplotlib, ggplot2.
 | [agents/openai.yaml](agents/openai.yaml) | Display name and default prompt for Codex. Other agents ignore it. |
 | [examples/](examples/) | Prompt examples and a worked example. Agents do not need these files. |
 
-## Moving from academic-figures-tw
-
-Before v0.1.0 the skill was called `academic-figures-tw`. The content never depended on Chinese, so the name dropped the suffix and the instructions are now in English. Figure text follows the language of your deliverable. GitHub redirects the old repository URL. Remove old folders or links named `academic-figures-tw`, install under `academic-figures`, and call `/academic-figures` or `$academic-figures`.
-
 ## License
 
 Released under the [MIT License](LICENSE). Copyright © 2026 Chien-Hsun Chang.
