@@ -12,7 +12,7 @@ This example runs the skill from start to finish on a small, made-up project. Th
 | [inputs/pipeline.py](inputs/pipeline.py) | The pipeline code, version 0.3.1 |
 | [inputs/results/metrics.csv](inputs/results/metrics.csv) | Completeness rate for batches A to D |
 
-The sources disagree on purpose. The method lists four required fields, including `observer`, but the code checks only three. The skill should report the conflict instead of picking a side.
+The sources disagree on purpose. The method lists four required fields, including `observer`, but the code checks only three. The skill should report the conflict for the author to resolve.
 
 ## 2. Plan
 
