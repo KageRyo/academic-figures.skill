@@ -6,6 +6,7 @@ Notable changes are listed here. This project follows [Semantic Versioning](http
 
 ### Added
 
+- Google Antigravity CLI (`agy`) install instructions and an install prompt in both README languages.
 - Prompt examples for eight common situations, in English and Traditional Chinese.
 - A worked example on a made-up project: the plan and the review written by Codex with the skill, the figures drawn from the plan, their scripts, and a draft before and after review.
 
