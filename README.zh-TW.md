@@ -6,7 +6,7 @@
 
 [English](README.md) | 正體中文
 
-Academic Figures 是一個 Agent Skill，讓 AI agent 幫你規劃、驗收論文、學術簡報和研究會議要用的圖。Claude Code、Codex、Cursor、GitHub Copilot、OpenCode 這類能載入 `SKILL.md` 的 agent 都能用。
+Academic Figures 是一個 Agent Skill，讓 AI agent 幫你規劃、驗收論文、學術簡報和研究會議要用的圖。Claude Code、Codex、Google Antigravity CLI（`agy`）、Cursor、GitHub Copilot、OpenCode 這類能載入 `SKILL.md` 的 agent 都能用。
 
 這個 skill 不負責畫圖。動手畫之前，它先決定每張圖要放什麼；圖匯出後、交出去之前，它再逐張檢查。畫圖時用你平常的工具就好。
 
@@ -36,6 +36,20 @@ Academic Figures 是一個 Agent Skill，讓 AI agent 幫你規劃、驗收論�
 ## 安裝
 
 整個資料夾都要留著，`SKILL.md` 會連到 `references/` 裡的檔案。安裝後的資料夾要叫 `academic-figures`。Cursor 和 Agent Skills 標準都要求資料夾名稱跟 `SKILL.md` 裡的 `name` 一致，所以不要沿用 repo 名稱 `academic-figures.skill`。
+
+### 貼 prompt 給 agent 安裝
+
+打開你想使用這個 skill 的專案，再把下面的 prompt 貼給 agent。
+
+```text
+請從 https://github.com/KageRyo/academic-figures.skill 把 academic-figures 安裝到我目前的專案。
+先看 README 的安裝說明，再用目前這個 agent 支援的專案 skill 路徑。
+如果是 Antigravity CLI（agy），請裝在專案根目錄下的 .agents/skills/academic-figures。
+把整個 skill 資料夾裝進去，包含 SKILL.md 和 references/。
+如果目的地已經有檔案或連結，請保留原本的安裝並告訴我。
+裝完檢查檔案是否齊全，如果 agent 有 skill 清單，也確認清單裡找得到它。
+請回報安裝路徑和叫用方式。如果這裡無法直接安裝，請給我手動步驟。
+```
 
 ### 用 skills CLI 安裝
 
@@ -67,11 +81,22 @@ ln -sn ~/.agents/skills/academic-figures ~/.claude/skills/academic-figures
 | --- | --- | --- | --- |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/academic-figures` | `.claude/skills/academic-figures` | `/academic-figures` |
 | [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/academic-figures` | `.agents/skills/academic-figures` | `$academic-figures`，或從 `/skills` 選 |
+| [Google Antigravity CLI（`agy`）](https://antigravity.google/docs/skills/#cli-skill-locations) | `~/.gemini/config/skills/academic-figures` | `.agents/skills/academic-figures` | `/academic-figures` |
 | [Cursor](https://cursor.com/docs/skills) | `~/.cursor/skills/academic-figures` 或 `~/.agents/skills/academic-figures` | `.cursor/skills/academic-figures` 或 `.agents/skills/academic-figures` | `/academic-figures` |
 | [VS Code 的 GitHub Copilot](https://code.visualstudio.com/docs/copilot/customization/agent-skills) | `~/.copilot/skills/academic-figures` | `.github/skills/academic-figures` | `/academic-figures` |
 | [OpenCode](https://opencode.ai/docs/skills/) | `~/.config/opencode/skills/academic-figures` 或 `~/.agents/skills/academic-figures` | `.opencode/skills/academic-figures` 或 `.agents/skills/academic-figures` | 在提示裡直接寫 skill 名稱 |
 
 需求符合 `SKILL.md` 的描述時，agent 也會自己載入這個 skill。各家的資料夾規則會隨版本調整，裝了卻沒出現的話，請對照表格裡連結的官方文件。
+
+#### Google Antigravity CLI（`agy`）
+
+請在專案根目錄執行下面的指令。
+
+```sh
+git clone https://github.com/KageRyo/academic-figures.skill.git .agents/skills/academic-figures
+```
+
+如果每個專案都要用，改 clone 到 `~/.gemini/config/skills/academic-figures`。已經開著 `agy` 的話，先執行 `/skills reload`，再用 `/academic-figures` 叫用。
 
 ### Claude.ai
 
@@ -79,17 +104,7 @@ ln -sn ~/.agents/skills/academic-figures ~/.claude/skills/academic-figures
 
 ### 其他 agent
 
-把下面這段貼給你的 agent，讓它自己安裝：
-
-```text
-Install the academic-figures skill from https://github.com/KageRyo/academic-figures.skill.
-Read README.md and SKILL.md, find where this agent loads skills, and install the whole
-folder there under the name academic-figures. Ask me before installing it for all projects,
-and do not overwrite an existing skill with the same name. Then tell me the installed path
-and how to call the skill. If this agent cannot load skills, say so and show me the manual steps.
-```
-
-如果 agent 完全不支援 skill，就把 `SKILL.md` 的內容放進它的專案規則或系統提示，任務需要參考文件時，再提供給 agent。
+如果 agent 只支援專案規則或系統提示，把 `SKILL.md` 的內容放進去，任務需要參考文件時再提供給 agent。
 
 ## 怎麼用
 
@@ -110,7 +125,7 @@ and how to call the skill. If this agent cannot load skills, say so and show me 
 並把每個數字跟 results/metrics.csv 對一次。
 ```
 
-Codex 用 `$academic-figures`，Claude Code、Cursor 和 Copilot 用 `/academic-figures`。找來源、檢查簡報、拆開太擠的圖等其他情境，請看[範例 prompt](examples/prompts.zh-TW.md)。
+Codex 用 `$academic-figures`，Claude Code、Antigravity CLI、Cursor 和 Copilot 用 `/academic-figures`。找來源、檢查簡報、拆開太擠的圖等其他情境，請看[範例 prompt](examples/prompts.zh-TW.md)。
 
 ## 可以搭配的工具
 

@@ -6,7 +6,7 @@
 
 English | [正體中文](README.zh-TW.md)
 
-An Agent Skill that helps AI agents plan and review figures for theses, papers, academic slides and research meetings. It works with any agent that loads `SKILL.md` files, such as Claude Code, Codex, Cursor, GitHub Copilot and OpenCode.
+An Agent Skill that helps AI agents plan and review figures for theses, papers, academic slides and research meetings. It works with any agent that loads `SKILL.md` files, such as Claude Code, Codex, Google Antigravity CLI (`agy`), Cursor, GitHub Copilot and OpenCode.
 
 The skill does not draw. It decides what each figure should show before drawing starts, and checks the exported figure before you hand it in. Use your usual diagram or plotting tool in between.
 
@@ -36,6 +36,20 @@ The [review](examples/field-survey/review.md) caught a mistyped value (86.3% ins
 ## Install
 
 Keep the whole folder: `SKILL.md` links to the files in `references/`. Name the installed folder `academic-figures`. Cursor and the Agent Skills standard require the folder name to match the `name` in `SKILL.md`, so do not keep the repository name `academic-figures.skill`.
+
+### Ask your agent to install it
+
+Open the project where you want to use the skill and paste the prompt below into your agent.
+
+```text
+Install academic-figures from https://github.com/KageRyo/academic-figures.skill for my current project.
+Read the README installation instructions and use this agent's project-level skill directory.
+In Antigravity CLI (agy), use .agents/skills/academic-figures from the project root.
+Install the full skill folder as academic-figures, including SKILL.md and references/.
+Keep any existing installation and tell me if the destination is already in use.
+Verify the installed files and, if available, check the agent's skill list.
+Report the installed path and how to invoke it. If you can't install it here, give me the manual steps.
+```
 
 ### With the skills CLI
 
@@ -67,11 +81,22 @@ Where each agent looks, and how to call the skill:
 | --- | --- | --- | --- |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/academic-figures` | `.claude/skills/academic-figures` | `/academic-figures` |
 | [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/academic-figures` | `.agents/skills/academic-figures` | `$academic-figures`, or choose it from `/skills` |
+| [Google Antigravity CLI (`agy`)](https://antigravity.google/docs/skills/#cli-skill-locations) | `~/.gemini/config/skills/academic-figures` | `.agents/skills/academic-figures` | `/academic-figures` |
 | [Cursor](https://cursor.com/docs/skills) | `~/.cursor/skills/academic-figures` or `~/.agents/skills/academic-figures` | `.cursor/skills/academic-figures` or `.agents/skills/academic-figures` | `/academic-figures` |
 | [GitHub Copilot in VS Code](https://code.visualstudio.com/docs/copilot/customization/agent-skills) | `~/.copilot/skills/academic-figures` | `.github/skills/academic-figures` | `/academic-figures` |
 | [OpenCode](https://opencode.ai/docs/skills/) | `~/.config/opencode/skills/academic-figures` or `~/.agents/skills/academic-figures` | `.opencode/skills/academic-figures` or `.agents/skills/academic-figures` | Name the skill in your prompt |
 
 Each agent also loads the skill on its own when a request matches the description in `SKILL.md`. Folder rules change between versions, so check the linked documentation if the skill does not show up.
+
+#### Google Antigravity CLI (`agy`)
+
+Run this from the project root.
+
+```sh
+git clone https://github.com/KageRyo/academic-figures.skill.git .agents/skills/academic-figures
+```
+
+For all projects, clone to `~/.gemini/config/skills/academic-figures`. In an open `agy` session, run `/skills reload`, then use `/academic-figures`.
 
 ### Claude.ai
 
@@ -79,17 +104,7 @@ Download `academic-figures.zip` from the [latest release](https://github.com/Kag
 
 ### Other agents
 
-Paste this into your agent and let it install the skill:
-
-```text
-Install the academic-figures skill from https://github.com/KageRyo/academic-figures.skill.
-Read README.md and SKILL.md, find where this agent loads skills, and install the whole
-folder there under the name academic-figures. Ask me before installing it for all projects,
-and do not overwrite an existing skill with the same name. Then tell me the installed path
-and how to call the skill. If this agent cannot load skills, say so and show me the manual steps.
-```
-
-If the agent cannot load skills at all, add the text of `SKILL.md` to its project rules or system prompt, and give it a reference file only when the task needs one.
+If your agent only supports project rules or a system prompt, add the text of `SKILL.md` there and provide the reference files as needed.
 
 ## Use it
 
