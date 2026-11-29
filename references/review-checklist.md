@@ -17,6 +17,16 @@ Export the latest version first. Place thesis and paper figures at the target co
 - [ ] Check for enough contrast between text and its background, between adjacent lines, and between data series. Check that key differences stay clear in grayscale and with common forms of color vision deficiency. Add line styles, marker shapes, or direct labels as needed.
 - [ ] If a figure builds step by step, check readability at each step and in the complete final state.
 
+## Architecture and Method Figures
+
+- [ ] Check that the diagram type fits the content. A model or system uses decision diamonds and input parallelograms only where the source describes a decision or an input.
+- [ ] Check that the contribution is the first thing a reader sees at the final size and in grayscale, and that reused or pretrained parts look quieter.
+- [ ] Give each color, line style, and symbol (such as ⊕, ⊗, frozen or trained, training only) one meaning, and explain it in a legend, a label, or the caption.
+- [ ] Tell training-only paths apart from inference paths. Check that each loss shows what it compares.
+- [ ] Trace every count, shape, and repeat number (such as × N or H × W × C) to a source, or mark it in the caption as an illustration.
+- [ ] Check that token rows, stacks, and small operator symbols stay distinct at the target width, and that math renders correctly.
+- [ ] Match the panel labels (a), (b), and so on to the caption. Check that each detail panel matches its module in the overview.
+
 ## Delivery
 
 - [ ] Include the editable source for architecture diagrams (for example, `.drawio`, `.pptx` with native shapes, `.svg`, or TikZ). For data figures, include the plotting script (for example, Python or R) and a data source that lets readers check the figure.
