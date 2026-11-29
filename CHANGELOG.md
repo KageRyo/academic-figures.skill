@@ -11,6 +11,7 @@ Notable changes are listed here. This project follows [Semantic Versioning](http
 - A worked example on a made-up project: the plan and the review written by Codex with the skill, the figures drawn from the plan, their scripts, and a draft before and after review.
 - `references/architecture-diagrams.md`: diagram types, how to draw model and method parts (token rows, stacked layers, operators, frozen and trained modules, training-only paths, losses), layout, color by role, and a drawing brief to hand to whoever draws the figure.
 - Review checks for architecture and method figures.
+- A second worked example, the method overview of a made-up segmentation paper: the plan with its drawing brief, the figure drawn from it (script, SVG, PNG and PDF), and the review of a flowchart-style draft. The READMEs show it first.
 
 ### Changed
 
