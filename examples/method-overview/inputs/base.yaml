@@ -1,0 +1,10 @@
+model:
+  image_encoder: vit_b16
+  text_encoder: clip_text
+  fusion:
+    depth: 4
+    heads: 8
+train:
+  loss_lambda: 0.5
+predict:
+  threshold: 0.5

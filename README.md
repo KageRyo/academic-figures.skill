@@ -17,7 +17,17 @@ Academic Figures helps you plan figures for theses, papers, academic slides, and
 | Build | Keeps the editable source (`.drawio`, native PowerPoint shapes, TikZ, a plotting script). Exports the paper and slide versions separately with the same colors and terms. |
 | Review | Looks at each export at its final size and checks text, arrows, legends, units, contrast and numbers. Lists the checks it could not finish. |
 
-## Example
+## Examples
+
+### Method overview
+
+The [method overview example](examples/method-overview/) plans and reviews Figure 2 of a made-up segmentation paper. The plan's drawing brief set the diagram type, the colors by role, the frozen and trained parts and the training-only paths, and the figure was drawn from it.
+
+![Method overview with the inside of one fusion block](examples/method-overview/figures/fig2-method-overview.png)
+
+The [review](examples/method-overview/review.md) of a flowchart-style [draft](examples/method-overview/figures/draft-fig2.png) found a wrong channel count (512 instead of 768), a block count that took one side of a conflict between the paper and the config, a missing trained layer, an undefined ⊗, a decision diamond the model does not have, and 4.5 pt text.
+
+### Field survey
 
 The [field survey example](examples/field-survey/) runs the skill on a small made-up project. Codex planned the figures with `$academic-figures`, the figures were drawn from that plan, and a draft with common mistakes was reviewed and fixed.
 
@@ -146,7 +156,7 @@ Draw with tools such as Draw.io, PowerPoint, TikZ, Matplotlib or ggplot2. The sk
 | [references/review-checklist.md](references/review-checklist.md) | The checklist for each figure before delivery. |
 | [references/powerpoint-native-flowchart.md](references/powerpoint-native-flowchart.md) | A `python-pptx` example with editable shapes and glued arrows. |
 | [agents/openai.yaml](agents/openai.yaml) | Display name and default prompt for Codex. |
-| [examples/](examples/) | Prompt examples and a worked example. |
+| [examples/](examples/) | Prompt examples and two worked examples. |
 
 ## License
 

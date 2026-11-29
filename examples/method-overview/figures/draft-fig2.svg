@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="174.6mm" height="46mm" viewBox="0 0 174.6 46">
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+<path d="M0,1 L9,5 L0,9 Z" fill="#6b6b6b"/></marker></defs>
+<rect width="174.6" height="46" fill="#ffffff"/>
+<polygon points="5.5,4.0 23,4.0 20.5,14.0 3,14.0" fill="#ffffff" stroke="#8c8c8c" stroke-width="0.25"/>
+<text x="13.00" y="9.56" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="1.6" text-anchor="middle" fill="#222222">Text prompt</text>
+<rect x="30" y="4.0" width="22" height="10" rx="0.6" fill="#ffffff" stroke="#8c8c8c" stroke-width="0.25"/>
+<text x="41.00" y="8.56" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="1.6" text-anchor="middle" fill="#222222">CLIP text</text>
+<text x="41.00" y="10.56" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="1.6" text-anchor="middle" fill="#222222">encoder</text>
+<path d="M22.40,9.00 L30.00,9.00" fill="none" stroke="#6b6b6b" stroke-width="0.25" marker-end="url(#head)"/>
+<path d="M52.00,9.00 L86.00,9.00 L86.00,23.00" fill="none" stroke="#6b6b6b" stroke-width="0.25" marker-end="url(#head)"/>
+<text x="70.00" y="7.56" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="1.6" text-anchor="middle" fill="#222222">text tokens</text>
+<polygon points="5.5,25.0 23,25.0 20.5,35.0 3,35.0" fill="#ffffff" stroke="#8c8c8c" stroke-width="0.25"/>
+<text x="13.00" y="30.56" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="1.6" text-anchor="middle" fill="#222222">Image</text>
+<rect x="30" y="25.0" width="22" height="10" rx="0.6" fill="#ffffff" stroke="#8c8c8c" stroke-width="0.25"/>
+<text x="41.00" y="29.56" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="1.6" text-anchor="middle" fill="#222222">ViT-B/16</text>
+<text x="41.00" y="31.56" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="1.6" text-anchor="middle" fill="#222222">encoder</text>
+<rect x="57" y="25.0" width="18" height="10" rx="0.6" fill="#ffffff" stroke="#8c8c8c" stroke-width="0.25"/>
+<text x="66.00" y="29.56" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="1.6" text-anchor="middle" fill="#222222">Image tokens F</text>
+<text x="66.00" y="31.56" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="1.6" text-anchor="middle" fill="#222222">32×32×512</text>
+<rect x="78" y="23" width="24" height="14" rx="0.6" fill="#ffffff" stroke="#8c8c8c" stroke-width="0.25"/>
+<text x="90.00" y="28.56" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="1.6" text-anchor="middle" fill="#222222">CMFA</text>
+<text x="90.00" y="30.56" font-family="DejaVu Sans" font-size="1.6" text-anchor="middle" fill="#222222">(cross-attn ⊗ g)</text>
+<text x="90.00" y="32.56" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="1.6" text-anchor="middle" fill="#222222">Fusion blocks ×3</text>
+<rect x="107" y="25.0" width="13" height="10" rx="0.6" fill="#ffffff" stroke="#8c8c8c" stroke-width="0.25"/>
+<text x="113.50" y="30.56" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="1.6" text-anchor="middle" fill="#222222">Reshape</text>
+<rect x="124" y="25.0" width="16" height="10" rx="0.6" fill="#ffffff" stroke="#8c8c8c" stroke-width="0.25"/>
+<text x="132.00" y="29.56" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="1.6" text-anchor="middle" fill="#222222">Mask</text>
+<text x="132.00" y="31.56" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="1.6" text-anchor="middle" fill="#222222">decoder</text>
+<polygon points="150,23.5 156.5,30 150,36.5 143.5,30" fill="#ffffff" stroke="#8c8c8c" stroke-width="0.25"/>
+<text x="150.00" y="30.56" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="1.6" text-anchor="middle" fill="#222222">Training?</text>
+<polygon points="158.8,1 173,1 171.2,6.5 157,6.5" fill="#ffffff" stroke="#8c8c8c" stroke-width="0.25"/>
+<text x="165.00" y="4.31" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="1.6" text-anchor="middle" fill="#222222">GT mask</text>
+<rect x="157" y="9" width="16" height="8" rx="0.6" fill="#ffffff" stroke="#8c8c8c" stroke-width="0.25"/>
+<text x="165.00" y="12.56" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="1.6" text-anchor="middle" fill="#222222">Dice + BCE</text>
+<text x="165.00" y="14.56" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="1.6" text-anchor="middle" fill="#222222">loss</text>
+<rect x="160" y="25.0" width="13" height="10" rx="0.6" fill="#ffffff" stroke="#8c8c8c" stroke-width="0.25"/>
+<text x="166.50" y="29.56" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="1.6" text-anchor="middle" fill="#222222">Sigmoid</text>
+<text x="166.50" y="31.56" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="1.6" text-anchor="middle" fill="#222222">&gt; 0.5</text>
+<path d="M160,38 H173 V43.74 C169.75,42.34 163.9,45.42 160,44.019999999999996 Z" fill="#ffffff" stroke="#8c8c8c" stroke-width="0.25"/>
+<text x="166.50" y="41.50" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="1.6" text-anchor="middle" fill="#222222">Mask M</text>
+<path d="M22.40,30.00 L30.00,30.00" fill="none" stroke="#6b6b6b" stroke-width="0.25" marker-end="url(#head)"/>
+<path d="M52.00,30.00 L57.00,30.00" fill="none" stroke="#6b6b6b" stroke-width="0.25" marker-end="url(#head)"/>
+<path d="M75.00,30.00 L78.00,30.00" fill="none" stroke="#6b6b6b" stroke-width="0.25" marker-end="url(#head)"/>
+<path d="M102.00,30.00 L107.00,30.00" fill="none" stroke="#6b6b6b" stroke-width="0.25" marker-end="url(#head)"/>
+<path d="M120.00,30.00 L124.00,30.00" fill="none" stroke="#6b6b6b" stroke-width="0.25" marker-end="url(#head)"/>
+<path d="M140.00,30.00 L143.50,30.00" fill="none" stroke="#6b6b6b" stroke-width="0.25" marker-end="url(#head)"/>
+<path d="M150.00,23.50 L150.00,13.00 L157.00,13.00" fill="none" stroke="#6b6b6b" stroke-width="0.25" marker-end="url(#head)"/>
+<text x="148.20" y="19.56" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="1.6" text-anchor="middle" fill="#222222">Yes</text>
+<path d="M156.50,30.00 L160.00,30.00" fill="none" stroke="#6b6b6b" stroke-width="0.25" marker-end="url(#head)"/>
+<text x="158.30" y="28.96" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="1.6" text-anchor="middle" fill="#222222">No</text>
+<path d="M165.00,6.50 L165.00,9.00" fill="none" stroke="#6b6b6b" stroke-width="0.25" marker-end="url(#head)"/>
+<path d="M166.50,35.00 L166.50,38.00" fill="none" stroke="#6b6b6b" stroke-width="0.25" marker-end="url(#head)"/>
+</svg>

@@ -19,6 +19,16 @@ Academic Figures 幫你規劃論文、學術簡報和研究會議要用的圖，
 
 ## 範例
 
+### 方法總覽圖
+
+[方法總覽範例](examples/method-overview/README.zh-TW.md)替一篇虛構的影像分割論文規劃並驗收圖 2。規劃裡的繪圖說明先定好圖的類型、依角色配色、哪些部分凍結或會訓練、哪些路徑只在訓練時用，圖再照著畫出來。
+
+![方法總覽，下方是單一融合區塊的內部](examples/method-overview/figures/fig2-method-overview.png)
+
+拿一張畫成流程圖的[草稿](examples/method-overview/figures/draft-fig2.png)來[驗收](examples/method-overview/review.md)，抓出了寫錯的通道數（512 應為 768）、只採論文一邊說法的區塊數、少畫的一層可訓練線性層、沒定義的 ⊗、模型根本沒有的判斷菱形，以及 4.5 pt 的小字。
+
+### 野外調查
+
 [野外調查範例](examples/field-survey/README.zh-TW.md)用一個虛構的小專案跑完整個流程：Codex 用 `$academic-figures` 規劃圖表，照規劃畫圖，再拿一張帶常見錯誤的草稿來驗收、修正。
 
 | 總架構圖 | 細部圖，附上它在總圖的位置 |
@@ -145,7 +155,7 @@ Codex 用 `$academic-figures`，Claude Code、Antigravity CLI、Cursor 和 Copil
 | [references/review-checklist.md](references/review-checklist.md) | 交付前逐張檢查的清單。 |
 | [references/powerpoint-native-flowchart.md](references/powerpoint-native-flowchart.md) | 用 `python-pptx` 建立可編輯圖形和黏住端點的箭頭。 |
 | [agents/openai.yaml](agents/openai.yaml) | Codex 顯示的名稱和預設提示，其他 agent 會略過。 |
-| [examples/](examples/) | 範例 prompt 和完整範例。 |
+| [examples/](examples/) | 範例 prompt 和兩個完整範例。 |
 
 ## 授權
 
