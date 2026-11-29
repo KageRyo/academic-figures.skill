@@ -80,7 +80,7 @@ mkdir -p ~/.claude/skills
 ln -sn ~/.agents/skills/academic-figures ~/.claude/skills/academic-figures
 ```
 
-如果 `~/.claude/skills/academic-figures` 已經存在，`ln -sn` 會停下來不動。這時先看它指到哪裡，再決定要不要換掉。Windows 上改用複製，不用連結。要更新就執行 `git -C ~/.agents/skills/academic-figures pull`；想固定在某個版本，執行 `git -C ~/.agents/skills/academic-figures checkout v0.1.0`。
+如果 `~/.claude/skills/academic-figures` 已經存在，`ln -sn` 會停下來不動。這時先看它指到哪裡，再決定要不要換掉。Windows 上改用複製，不用連結。要更新就執行 `git -C ~/.agents/skills/academic-figures pull`；想固定在某個版本，執行 `git -C ~/.agents/skills/academic-figures checkout v0.2.0`。
 
 各 agent 讀哪個資料夾、怎麼叫用：
 

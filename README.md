@@ -80,7 +80,7 @@ mkdir -p ~/.claude/skills
 ln -sn ~/.agents/skills/academic-figures ~/.claude/skills/academic-figures
 ```
 
-`ln -sn` stops if `~/.claude/skills/academic-figures` already exists. In that case, check where it points before you replace it. On Windows, copy the folder instead of linking it. To update, run `git -C ~/.agents/skills/academic-figures pull`. To stay on a release, run `git -C ~/.agents/skills/academic-figures checkout v0.1.0`.
+`ln -sn` stops if `~/.claude/skills/academic-figures` already exists. In that case, check where it points before you replace it. On Windows, copy the folder instead of linking it. To update, run `git -C ~/.agents/skills/academic-figures pull`. To stay on a release, run `git -C ~/.agents/skills/academic-figures checkout v0.2.0`.
 
 Where each agent looks, and how to call the skill:
 

@@ -4,6 +4,10 @@ Notable changes are listed here. This project follows [Semantic Versioning](http
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-29
+
+Guidance for architecture and method figures, with a worked example.
+
 ### Added
 
 - Google Antigravity CLI (`agy`) install instructions and an install prompt in both README languages.
@@ -36,5 +40,6 @@ First release.
 - Rewrote the instructions in English. Figure text follows the language of the deliverable.
 - Replaced tool-specific advice with tool-neutral steps. Drawing skills are listed as optional companions.
 
-[Unreleased]: https://github.com/KageRyo/academic-figures.skill/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/KageRyo/academic-figures.skill/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/KageRyo/academic-figures.skill/releases/tag/v0.2.0
 [0.1.0]: https://github.com/KageRyo/academic-figures.skill/releases/tag/v0.1.0
