@@ -7,8 +7,16 @@ Notable changes are listed here. This project follows [Semantic Versioning](http
 ### Added
 
 - Google Antigravity CLI (`agy`) install instructions and an install prompt in both README languages.
-- Prompt examples for eight common situations, in English and Traditional Chinese.
+- Prompt examples for nine common situations, in English and Traditional Chinese.
 - A worked example on a made-up project: the plan and the review written by Codex with the skill, the figures drawn from the plan, their scripts, and a draft before and after review.
+- `references/architecture-diagrams.md`: diagram types, how to draw model and method parts (token rows, stacked layers, operators, frozen and trained modules, training-only paths, losses), layout, color by role, and a drawing brief to hand to whoever draws the figure.
+- Review checks for architecture and method figures.
+
+### Changed
+
+- The skill asks for a drawing brief before an architecture, model or method figure is drawn. A drawing skill's references and style decide the look unless the user, the project or the venue sets a style.
+- Figure style no longer limits a figure to one dark module. The part the figure is about gets the strongest color, and white fills with thin gray borders now apply to flowcharts only.
+- An overview and its detail panels can share one multi-panel paper figure, linked by color and a callout, as an alternative to a thumbnail with a red box.
 
 ## [0.1.0] - 2026-11-28
 

@@ -12,7 +12,7 @@ Academic Figures helps you plan figures for theses, papers, academic slides, and
 
 | Step | What the agent does |
 | --- | --- |
-| Plan | Writes the one question each figure answers, checks where the figure goes and how large it will appear, and proposes an overview figure before any detail figures. |
+| Plan | Writes the one question each figure answers, checks where the figure goes and how large it will appear, and proposes an overview figure before any detail figures. For architecture and method figures, it also writes a drawing brief: what is new, the panels, training and inference paths, and what each color and symbol means. |
 | Trace | Finds a source for every box, arrow, number and formula. Flags missing or conflicting sources for review. |
 | Build | Keeps the editable source (`.drawio`, native PowerPoint shapes, TikZ, a plotting script). Exports the paper and slide versions separately with the same colors and terms. |
 | Review | Looks at each export at its final size and checks text, arrows, legends, units, contrast and numbers. Lists the checks it could not finish. |
@@ -123,7 +123,7 @@ Review a finished figure:
 arrows and units, and check every number against results/metrics.csv.
 ```
 
-Use `$academic-figures` in Codex and `/academic-figures` in Claude Code, Cursor and Copilot. For tracing sources, reviewing slides, splitting a crowded figure and more, see the [prompt examples](examples/prompts.md).
+Use `$academic-figures` in Codex and `/academic-figures` in Claude Code, Cursor and Copilot. For architecture figures, tracing sources, reviewing slides, splitting a crowded figure and more, see the [prompt examples](examples/prompts.md).
 
 ## Works well with
 
@@ -139,7 +139,8 @@ Draw with tools such as Draw.io, PowerPoint, TikZ, Matplotlib or ggplot2. The sk
 | Path | Contents |
 | --- | --- |
 | [SKILL.md](SKILL.md) | The instructions the agent reads first. |
-| [references/figure-style.md](references/figure-style.md) | Colors, grouping, three-line tables, and paper, slide and meeting versions. |
+| [references/figure-style.md](references/figure-style.md) | Colors, emphasis, grouping, three-line tables, and paper, slide and meeting versions. |
+| [references/architecture-diagrams.md](references/architecture-diagrams.md) | Diagram types, how to draw model and method parts, color by role, and the drawing brief. |
 | [references/flowchart-conventions.md](references/flowchart-conventions.md) | Flowchart shapes, decision branches and connectors. |
 | [references/overview-and-detail.md](references/overview-and-detail.md) | Splitting an overview into detail figures and recording sources. |
 | [references/review-checklist.md](references/review-checklist.md) | The checklist for each figure before delivery. |

@@ -1,5 +1,7 @@
 # Flowchart Conventions
 
+Use these shapes for processes with steps and decisions. For system, model, or method architecture, see [Architecture and method diagrams](architecture-diagrams.md).
+
 | Shape | Meaning | How to label it |
 | --- | --- | --- |
 | Oval | Start or end | Write "Start", "End", or a clear end state. |

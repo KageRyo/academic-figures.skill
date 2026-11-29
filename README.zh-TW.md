@@ -12,7 +12,7 @@ Academic Figures 幫你規劃論文、學術簡報和研究會議要用的圖，
 
 | 階段 | agent 會做的事 |
 | --- | --- |
-| 規劃 | 替每張圖寫下它要回答的一個問題，確認圖放在哪裡、實際多大。先提總架構圖，再拆細部圖。 |
+| 規劃 | 替每張圖寫下它要回答的一個問題，確認圖放在哪裡、實際多大。先提總架構圖，再拆細部圖。架構圖和方法圖會另外寫一份繪圖說明：哪些部分是新的、子圖怎麼安排、訓練和推論各走哪條路徑，以及每種顏色和符號代表什麼。 |
 | 核對來源 | 替每個方框、箭頭、數字和公式找出處。資料不足或來源互相矛盾時，標出待確認的地方。 |
 | 出檔 | 保留可編輯的原始檔（`.drawio`、PowerPoint 原生圖形、TikZ、作圖程式）。論文版和簡報版分開出檔，顏色和用詞一致。 |
 | 驗收 | 用最終尺寸逐張看匯出檔，檢查文字、箭頭、圖例、單位、對比和數字。沒做完的檢查會列出來。 |
@@ -122,7 +122,7 @@ git clone https://github.com/KageRyo/academic-figures.skill.git .agents/skills/a
 並把每個數字跟 results/metrics.csv 對一次。
 ```
 
-Codex 用 `$academic-figures`，Claude Code、Antigravity CLI、Cursor 和 Copilot 用 `/academic-figures`。找來源、檢查簡報、拆開太擠的圖等其他情境，請看[範例 prompt](examples/prompts.zh-TW.md)。
+Codex 用 `$academic-figures`，Claude Code、Antigravity CLI、Cursor 和 Copilot 用 `/academic-figures`。規劃架構圖、找來源、檢查簡報、拆開太擠的圖等其他情境，請看[範例 prompt](examples/prompts.zh-TW.md)。
 
 ## 可以搭配的工具
 
@@ -138,7 +138,8 @@ Codex 用 `$academic-figures`，Claude Code、Antigravity CLI、Cursor 和 Copil
 | 路徑 | 內容 |
 | --- | --- |
 | [SKILL.md](SKILL.md) | agent 最先讀的指示。 |
-| [references/figure-style.md](references/figure-style.md) | 配色、分組、三線表，以及論文、簡報、會議版本的差別。 |
+| [references/figure-style.md](references/figure-style.md) | 配色、重點標示、分組、三線表，以及論文、簡報、會議版本的差別。 |
+| [references/architecture-diagrams.md](references/architecture-diagrams.md) | 各種圖的類型、模型和方法圖的畫法、依角色配色，以及繪圖說明要寫哪些欄位。 |
 | [references/flowchart-conventions.md](references/flowchart-conventions.md) | 流程圖的圖形、判斷分支和連接線。 |
 | [references/overview-and-detail.md](references/overview-and-detail.md) | 從總架構圖拆出細部圖，以及怎麼記來源。 |
 | [references/review-checklist.md](references/review-checklist.md) | 交付前逐張檢查的清單。 |

@@ -4,7 +4,7 @@
 
 1. Propose an architecture overview showing the main inputs, processing stages, outputs, and how they relate. Group minor steps under the main nodes they belong to. If you reuse an overview, check that it matches the version of the research or code in use.
 2. Make a detail figure only when part of the overview needs to answer its own question. Record which node or section of the overview each detail figure covers. Match its external inputs, outputs, and direction to the overview. Link data results to the step in the overview that produced them.
-3. Put a thumbnail of the overview on each detail figure. Mark the expanded area with a red box and add the node name or number. If there is no room for a thumbnail, use the same name or number as the overview in the figure title or caption. If the detail spans several connected nodes, mark the full area it covers.
+3. Show readers where each detail belongs. In a paper, the overview and its details can share one figure: the overview as panel (a), and the details as (b), (c), and so on. Link each detail panel to its module with the same color and a thin callout. For a separate detail figure, put a thumbnail of the overview on it. Mark the expanded area with a red box and add the node name or number. If there is no room for a thumbnail, use the same name or number as the overview in the figure title or caption. If the detail spans several connected nodes, mark the full area it covers.
 
 ## How to Record Sources
 

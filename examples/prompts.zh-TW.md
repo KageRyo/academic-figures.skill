@@ -14,6 +14,14 @@
 以及每個元素的來源。先不要畫。
 ```
 
+## 規劃模型或方法架構圖
+
+```text
+用 $academic-figures 根據 paper/method.tex 和 src/model/ 規劃方法總覽圖，放進論文，寬 178 mm。
+寫出繪圖說明：哪些部分是新的、哪些沿用現有的，子圖怎麼安排，哪些區塊會重複，
+哪些路徑和 loss 只在訓練時用，以及每種顏色和符號代表什麼。先不要畫。
+```
+
 ## 幫現有的圖找來源
 
 ```text
@@ -59,6 +67,6 @@
 ## 搭配繪圖 skill
 
 ```text
-用 $academic-figures 根據 paper/method.tex 規劃方法總覽圖，再用 $drawio-research-skill 畫出來。
+用 $academic-figures 根據 paper/method.tex 規劃方法總覽圖並寫好繪圖說明，再用 $drawio-research-skill 照說明畫出來。
 匯出後，用 $academic-figures 以 150 mm 寬驗收。
 ```

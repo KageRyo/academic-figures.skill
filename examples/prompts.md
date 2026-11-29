@@ -14,6 +14,15 @@ results/. The figures go into my thesis (text width 150 mm). For each figure, wr
 it answers, what goes on it, and the source of each element. Do not draw yet.
 ```
 
+## Plan a model or method architecture figure
+
+```text
+Use $academic-figures to plan the method overview from paper/method.tex and src/model/. It goes
+into the paper at 178 mm wide. Write the drawing brief: which parts are new and which are reused,
+the panels, repeated blocks, training-only paths and losses, and what each color and symbol means.
+Do not draw yet.
+```
+
 ## Trace an existing figure to its sources
 
 ```text
@@ -63,6 +72,7 @@ not confirmed yet.
 ## Pair it with a drawing skill
 
 ```text
-Use $academic-figures to plan the method overview from paper/method.tex. Then draw it with
-$drawio-research-skill. When the export is ready, review it with $academic-figures at 150 mm wide.
+Use $academic-figures to plan the method overview from paper/method.tex and write its drawing
+brief. Then draw it from the brief with $drawio-research-skill. When the export is ready, review
+it with $academic-figures at 150 mm wide.
 ```
